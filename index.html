@@ -80,6 +80,16 @@ select{background:var(--navy2);border:2px solid var(--gold);border-radius:12px;p
 .pslip p{font-size:1.02rem;line-height:1.4;margin:0}
 .sides{display:grid;gap:.8rem}
 #printArea{display:none}
+.nms{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+input.nm{width:100%;font:inherit;padding:.6rem .8rem;border-radius:12px;border:2px solid var(--mist);background:var(--navy2);color:#fff}
+input.nm:focus{border-color:var(--gold)}
+.say{font-family:var(--serif);color:#fff;font-size:1.5rem;line-height:1.35;margin:0}
+.big.sm{font-size:4rem;margin:1rem 0}
+.picks{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}
+.picks .chip{font-size:1.2rem;padding:.7rem 1.2rem}
+.chip:disabled{opacity:.45}
+.ctrl{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.ctrl .btn{margin-top:1.4rem}
 @media print{
  @page{size:58mm auto;margin:0}
  body{background:#fff}
@@ -147,6 +157,85 @@ r_jester:"ΠΑΛΙΑΤΣΟΣ",i_jester:"Κερδίζεις μόνος αν η π
 r_citizen:"ΠΟΛΙΤΗΣ",i_citizen:"Βρες τη μαφία πριν είναι πολύ αργά.",r_imposter:"ΑΠΑΤΕΩΝΑΣ",i_imposter:"Κατηγορία: {c}. Δεν ξέρεις τη λέξη. Ενσωματώσου.",
 r_crew:"ΠΛΗΡΩΜΑ",i_crew:"Κατηγορία: {c}. Μυστική λέξη: {x}."}
 };
+/* Mafia v2: roles, names and narrator. In Greek the bad team are "δολοφόνοι", in English "Mafia". */
+Object.assign(L.en,{
+pl:"{n} · {a} of {b}",grab:"{a}: grab the printer. Everyone else, look away.",grabS:"{a}: take the phone. Everyone else, look away.",
+names:"Player names",killers:"Mafia members",evil:"Mafia",
+mafiaD:"The Mafia hides among the town. Talk, accuse and vote someone out each round.",
+modWho:"Who runs the game?",modPhone:"The phone",modPhoneD:"The phone speaks, keeps track and announces who won.",modHuman:"A person",modHumanD:"The phone speaks. The moderator doesn’t play, so don’t count them as a player.",
+police:"Police officer",d_police:"Knows the visible Mafia member.",snitch:"Snitch",d_snitch:"Knows the Mafia and is on their side.",
+doctor:"Doctor",d_doctor:"Saves one player each night.",mayor:"Mayor",d_mayor:"Vote counts double after declaring.",hunter:"Hunter",d_hunter:"When out, takes someone with them.",
+r_mafia:"MAFIA",r_mafiaV:"MAFIA (visible)",i_mafia:"Stay hidden. Your partners: {x}.",i_mafia1:"Stay hidden. You work alone.",i_vis:" The police officer knows you are Mafia.",
+r_police:"POLICE OFFICER",i_police:"You are on the town’s side. On the first night you will see the visible Mafia member.",
+r_snitch:"SNITCH",i_snitch:"You are on the Mafia’s side. On the first night you will see who they are. Help them avoid the vote.",
+r_doctor:"DOCTOR",i_doctor:"You are on the town’s side. Each night, save one player. Not the same player two nights in a row.",
+r_mayor:"MAYOR",i_mayor:"You are on the town’s side. During the day, press “I’m the mayor” and your vote counts double.",
+r_hunter:"HUNTER",i_hunter:"You are on the town’s side. If you are killed or voted out, you take someone with you.",
+r_citizen:"CITIZEN",i_citizen:"Find the Mafia before it is too late.",
+pause:"Pause",resume:"Continue",repeat:"Repeat",confirm:"Confirm",noOne:"Nobody was voted out",declare:"I’m the mayor",whoDeclares:"Who says they are the mayor?",cancel:"Cancel",
+mayorIs:"Mayor: {x} (vote counts double)",startNight:"Start the night",nextNight:"Next night",modRoles:"Roles (moderator only)",hideRoles:"Hide roles",
+nightN:"Night {n}",dayN:"Day {n}",savedLast:"saved last night",n_ready:"When everyone is ready, start the night.",whoWon:"Winners",
+n_welcome:"Welcome to the town. The Mafia is hiding among you. Let’s see which roles are playing tonight.",
+n_r_mafia:"The Mafia wakes up every night and chooses a victim.",
+n_r_police:"The police officer knows who the visible Mafia member is.",
+n_r_snitch:"The snitch knows every Mafia member and is on their side.",
+n_r_doctor:"The doctor wakes up every night and chooses a player to save. The doctor can’t save the same player two nights in a row.",
+n_r_mayor:"The mayor is on the town’s side and their vote counts double. They must declare first.",
+n_r_hunter:"If the hunter is killed or voted out, they immediately take someone with them.",
+n_r_jester:"The jester wins alone if the town votes them out.",
+n_night:"Night falls. Everyone, close your eyes.",
+n_meet:"Mafia, open your eyes and get to know each other.",n_meetEnd:"Mafia, close your eyes.",
+n_spy1:"Mafia, raise your hand. Snitch, open your eyes and see who the Mafia are.",n_spy2:"Snitch, close your eyes. Mafia, lower your hand.",
+n_pol1:"Visible Mafia member, raise your hand. Police officer, open your eyes and see who the visible Mafia member is.",n_pol2:"Police officer, close your eyes. Visible Mafia member, lower your hand.",
+n_kill:"Mafia, open your eyes and choose your victim.",n_killTap:"One of you, tap the name on the phone.",n_killEnd:"Mafia, close your eyes.",
+n_doc:"Doctor, open your eyes and choose who to save.",n_docTap:"Tap the name on the phone.",n_docEnd:"Doctor, close your eyes.",
+n_day:"Morning comes. Everyone, open your eyes.",n_modTells:"The moderator will tell you what happened during the night.",
+n_died:"Tonight’s victim: {x}.",n_nobody:"Nobody was killed tonight.",
+n_hunter:"That was the hunter! {x}, choose who you take with you.",n_took:"The hunter took {x} with them.",
+n_discuss:"Talk it over. Who is in the Mafia? When you are ready, vote.",n_discussP:"Talk it over. Who is in the Mafia? When you are ready, vote, then tap who was voted out.",
+n_out:"Out of the game: {x}.",n_noVote:"Nobody leaves today.",
+n_mayorYes:"{x} is the mayor. From now on, their vote counts double.",n_mayorNo:"Wrong! {x} is not the mayor.",
+n_win_evil:"The game is over. The Mafia wins!",n_win_town:"The game is over. The town wins!",n_win_jester:"The game is over. The jester wins!"
+});
+Object.assign(L.el,{
+pl:"{n} · {a} από {b}",grab:"{a}: πάρε τον εκτυπωτή. Οι υπόλοιποι, κοιτάξτε αλλού.",grabS:"{a}: πάρε το κινητό. Οι υπόλοιποι, κοιτάξτε αλλού.",
+names:"Ονόματα παικτών",killers:"Δολοφόνοι",evil:"Δολοφόνοι",
+mafiaD:"Οι δολοφόνοι κρύβονται ανάμεσα στους πολίτες. Συζητήστε, κατηγορήστε και ψηφίστε κάποιον σε κάθε γύρο.",
+modWho:"Ποιος συντονίζει;",modPhone:"Το κινητό",modPhoneD:"Το κινητό μιλάει, κρατάει το παιχνίδι και λέει ποιος κέρδισε.",modHuman:"Ένας άνθρωπος",modHumanD:"Το κινητό μιλάει. Ο συντονιστής δεν παίζει, άρα μην τον μετράς ως παίκτη.",
+police:"Αστυνομικός",d_police:"Ξέρει τον φανερό δολοφόνο.",snitch:"Σπιούνος",d_snitch:"Ξέρει τους δολοφόνους και είναι με το μέρος τους.",
+doctor:"Γιατρός",d_doctor:"Σώζει έναν παίκτη κάθε νύχτα.",mayor:"Δήμαρχος",d_mayor:"Η ψήφος του μετράει διπλή αφού δηλώσει.",hunter:"Κυνηγός",d_hunter:"Όταν φύγει, παίρνει κάποιον μαζί του.",
+r_mafia:"ΔΟΛΟΦΟΝΟΣ",r_mafiaV:"ΔΟΛΟΦΟΝΟΣ (φανερός)",i_mafia:"Μείνε κρυφός. Οι άλλοι δολοφόνοι: {x}.",i_mafia1:"Μείνε κρυφός. Είσαι ο μόνος δολοφόνος.",i_vis:" Ο αστυνομικός ξέρει ότι είσαι δολοφόνος.",
+r_police:"ΑΣΤΥΝΟΜΙΚΟΣ",i_police:"Είσαι με την πόλη. Την πρώτη νύχτα θα δεις ποιος είναι ο φανερός δολοφόνος.",
+r_snitch:"ΣΠΙΟΥΝΟΣ",i_snitch:"Είσαι με τους δολοφόνους. Την πρώτη νύχτα θα δεις ποιοι είναι. Βοήθησέ τους να μην ψηφιστούν.",
+r_doctor:"ΓΙΑΤΡΟΣ",i_doctor:"Είσαι με την πόλη. Κάθε νύχτα σώζεις έναν παίκτη. Όχι τον ίδιο δύο νύχτες στη σειρά.",
+r_mayor:"ΔΗΜΑΡΧΟΣ",i_mayor:"Είσαι με την πόλη. Τη μέρα πάτα «Δηλώνω δήμαρχος» και η ψήφος σου μετράει διπλή.",
+r_hunter:"ΚΥΝΗΓΟΣ",i_hunter:"Είσαι με την πόλη. Αν σκοτωθείς ή ψηφιστείς, παίρνεις αμέσως κάποιον μαζί σου.",
+r_citizen:"ΠΟΛΙΤΗΣ",i_citizen:"Βρες τους δολοφόνους πριν είναι πολύ αργά.",
+pause:"Παύση",resume:"Συνέχεια",repeat:"Επανάληψη",confirm:"Επιβεβαίωση",noOne:"Κανείς δεν βγήκε",declare:"Δηλώνω δήμαρχος",whoDeclares:"Ποιος δηλώνει δήμαρχος;",cancel:"Άκυρο",
+mayorIs:"Δήμαρχος: {x} (διπλή ψήφος)",startNight:"Ξεκίνα τη νύχτα",nextNight:"Επόμενη νύχτα",modRoles:"Ρόλοι (μόνο για τον συντονιστή)",hideRoles:"Κρύψε τους ρόλους",
+nightN:"Νύχτα {n}",dayN:"Μέρα {n}",savedLast:"σώθηκε χθες",n_ready:"Όταν είστε όλοι έτοιμοι, ξεκινήστε τη νύχτα.",whoWon:"Νικητές",
+n_welcome:"Καλώς ήρθατε στην πόλη. Ανάμεσά σας κρύβονται δολοφόνοι. Ας δούμε ποιοι ρόλοι παίζουν απόψε.",
+n_r_mafia:"Οι δολοφόνοι ξυπνάνε κάθε νύχτα και διαλέγουν ένα θύμα.",
+n_r_police:"Ο αστυνομικός ξέρει ποιος είναι ο φανερός δολοφόνος.",
+n_r_snitch:"Ο σπιούνος ξέρει όλους τους δολοφόνους και είναι με το μέρος τους.",
+n_r_doctor:"Ο γιατρός ξυπνά κάθε νύχτα και διαλέγει έναν παίκτη να σώσει. Δεν μπορεί να σώσει τον ίδιο παίκτη δύο νύχτες στη σειρά.",
+n_r_mayor:"Ο δήμαρχος είναι με την πόλη και η ψήφος του μετράει διπλή. Πρέπει πρώτα να δηλώσει ότι είναι ο δήμαρχος.",
+n_r_hunter:"Ο κυνηγός, αν σκοτωθεί ή ψηφιστεί, παίρνει αμέσως κάποιον μαζί του.",
+n_r_jester:"Ο παλιάτσος κερδίζει μόνος του αν η πόλη τον ψηφίσει να φύγει.",
+n_night:"Πέφτει η νύχτα. Όλοι κλείστε τα μάτια.",
+n_meet:"Δολοφόνοι, ανοίξτε τα μάτια και γνωριστείτε.",n_meetEnd:"Δολοφόνοι, κλείστε τα μάτια.",
+n_spy1:"Δολοφόνοι, σηκώστε το χέρι. Σπιούνε, άνοιξε τα μάτια και δες ποιοι είναι οι δολοφόνοι.",n_spy2:"Σπιούνε, κλείσε τα μάτια. Δολοφόνοι, κατεβάστε το χέρι.",
+n_pol1:"Φανερέ δολοφόνε, σήκωσε το χέρι. Αστυνομικέ, άνοιξε τα μάτια και δες ποιος είναι ο φανερός δολοφόνος.",n_pol2:"Αστυνομικέ, κλείσε τα μάτια. Φανερέ δολοφόνε, κατέβασε το χέρι.",
+n_kill:"Δολοφόνοι, ανοίξτε τα μάτια και διαλέξτε το θύμα σας.",n_killTap:"Ένας από εσάς ας πατήσει το όνομα στο κινητό.",n_killEnd:"Δολοφόνοι, κλείστε τα μάτια.",
+n_doc:"Γιατρέ, άνοιξε τα μάτια και διάλεξε ποιον θα σώσεις.",n_docTap:"Πάτα το όνομα στο κινητό.",n_docEnd:"Γιατρέ, κλείσε τα μάτια.",
+n_day:"Ξημερώνει. Όλοι ανοίξτε τα μάτια.",n_modTells:"Ο συντονιστής θα σας πει τι έγινε τη νύχτα.",
+n_died:"Το θύμα της νύχτας: {x}.",n_nobody:"Απόψε δεν σκοτώθηκε κανείς.",
+n_hunter:"Ήταν ο κυνηγός! {x}, διάλεξε ποιον παίρνεις μαζί σου.",n_took:"Ο κυνηγός πήρε μαζί του: {x}.",
+n_discuss:"Συζητήστε. Ποιος είναι δολοφόνος; Όταν είστε έτοιμοι, ψηφίστε.",n_discussP:"Συζητήστε. Ποιος είναι δολοφόνος; Όταν είστε έτοιμοι, ψηφίστε και πατήστε στο κινητό ποιος βγήκε.",
+n_out:"Βγαίνει από το παιχνίδι: {x}.",n_noVote:"Σήμερα δεν βγαίνει κανείς.",
+n_mayorYes:"Δήμαρχος είναι: {x}. Από τώρα η ψήφος του μετράει διπλή.",n_mayorNo:"Λάθος! {x} δεν είναι ο δήμαρχος.",
+n_win_evil:"Το παιχνίδι τελείωσε. Κέρδισαν οι δολοφόνοι!",n_win_town:"Το παιχνίδι τελείωσε. Κέρδισε η πόλη!",n_win_jester:"Το παιχνίδι τελείωσε. Κέρδισε ο παλιάτσος!"
+});
 const SPYCATS=[
  {n:["Everyday places","Καθημερινά μέρη"],p:[["School","Σχολείο"],["Hospital","Νοσοκομείο"],["Bank","Τράπεζα"],["Supermarket","Σούπερ μάρκετ"],["Restaurant","Εστιατόριο"],["Cinema","Σινεμά"]]},
  {n:["Adventure","Περιπέτεια"],p:[["Submarine","Υποβρύχιο"],["Space station","Διαστημικός σταθμός"],["Circus","Τσίρκο"],["Zoo","Ζωολογικός κήπος"],["Pirate ship","Πειρατικό πλοίο"],["Desert","Έρημος"]]},
@@ -163,19 +252,20 @@ const WORDS=[
 const PHONE=(x,y)=>`<g transform="translate(${x} ${y})"><rect width="44" height="80" rx="8" fill="#0f1b2d" stroke="#c9a55c" stroke-width="3"/><rect x="5" y="9" width="34" height="58" rx="3" fill="#2a4166"/><rect x="18" y="72" width="8" height="3" rx="1.5" fill="#c9a55c"/></g>`;
 const PIC_PRINTER=`<svg viewBox="0 0 150 100" aria-hidden="true"><path d="M30 18h40v34H30z" fill="#f7f3e8"/><path d="M38 26h24M38 33h18M38 40h22" stroke="#1b1b1f" stroke-width="3" stroke-linecap="round"/><rect x="14" y="46" width="72" height="44" rx="12" fill="#e9e4d6" stroke="#c9a55c" stroke-width="3"/><rect x="24" y="44" width="52" height="6" rx="3" fill="#1b1b1f"/><circle cx="72" cy="76" r="5" fill="#8e1b2b"/><rect x="24" y="72" width="30" height="6" rx="3" fill="#c8d0dc"/>${PHONE(98,14)}<path d="M108 42h24M108 50h16" stroke="#c9a55c" stroke-width="3" stroke-linecap="round"/></svg>`;
 const PIC_PHONE=`<svg viewBox="0 0 150 100" aria-hidden="true">${PHONE(53,10)}<rect x="62" y="28" width="26" height="30" rx="2" fill="#f7f3e8"/><path d="M67 36h16M67 43h12M67 50h14" stroke="#1b1b1f" stroke-width="2.5" stroke-linecap="round"/></svg>`;
-const GAMES=["spy","mafia","imposter"],ROLES=["detective","doctor","vigilante","jester"];
+const GAMES=["spy","mafia","imposter"],ROLES=["police","snitch","doctor","mayor","hunter","jester"];
 
 let lang=(navigator.language||"").startsWith("el")?"el":"en";
 try{const s=localStorage.getItem("deceit-lang");if(s==="en"||s==="el")lang=s}catch(e){}
 const S={screen:"mode",mode:null,dev:null,btMsg:"",game:"spy",n:5,secs:3,i:0,roles:[],secret:null,phase:"ready",count:0,win:null,timer:null,room:null,isHost:false,me:0,onMsg:"",codeIn:"",lobbyN:1,final:null,
-  spyCats:[0,1,2],impCats:[0,1,2,3,4],roleOn:{detective:true,doctor:false,vigilante:false,jester:false},mCount:null};
+  spyCats:[0,1,2],impCats:[0,1,2,3,4],roleOn:{police:true,snitch:false,doctor:true,mayor:false,hunter:false,jester:false},mCount:null,names:[],modr:"phone",auto:false};
 const $=s=>document.querySelector(s),app=$("#app"),pa=$("#printArea");
 const t=(k,v={})=>(L[lang][k]??k).replace(/\{(\w+)\}/g,(m,x)=>v[x]??m);
+const nm=i=>((S.names[i]||"").trim()||t("playerWord")+" "+(i+1));
 const li=a=>a[lang==="el"?1:0],rnd=n=>Math.floor(Math.random()*n);
 const scr=()=>S.mode==="screen",minN=()=>S.game==="mafia"?4:3,autoM=n=>n<=6?1:n<=9?2:3;
 const mC=()=>Math.min(S.mCount??autoM(S.n),Math.max(1,Math.floor((S.n-1)/2)));
 const specials=()=>ROLES.filter(r=>S.roleOn[r]),citizens=()=>S.n-mC()-specials().length;
-const sides=()=>S.game==="spy"?["spy","group"]:S.game==="mafia"?["mafia","town",...(S.roleOn.jester?["jester"]:[])]:["imposter","crew"];
+const sides=()=>S.game==="spy"?["spy","group"]:S.game==="mafia"?["evil","town",...(S.roleOn.jester?["jester"]:[])]:["imposter","crew"];
 
 function beep(f,d){try{const c=beep.c||(beep.c=new(window.AudioContext||window.webkitAudioContext)());const o=c.createOscillator(),g=c.createGain();o.frequency.value=f;g.gain.value=.15;o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+d)}catch(e){}}
 
@@ -187,7 +277,7 @@ function deal(){
   }else if(S.game==="mafia"){
     const list=[...Array(mC()).fill("mafia"),...specials()];
     while(list.length<n)list.push("citizen");
-    p.forEach((x,k)=>{const kind=list[k];r[x]={kind,side:kind==="mafia"?"mafia":kind==="jester"?"jester":"town"}});
+    p.forEach((x,k)=>{const kind=list[k];r[x]={kind,vis:k===0,side:kind==="mafia"||kind==="snitch"?"evil":kind==="jester"?"jester":"town"}});
     const ms=r.map((q,i)=>q.kind==="mafia"?i:-1).filter(i=>i>=0);r.forEach(q=>q.mafia=ms);
   }else{
     S.secret={c:S.impCats[rnd(S.impCats.length)],w:rnd(6)};
@@ -198,18 +288,20 @@ function deal(){
 function slipData(i){
   const r=S.roles[i];let info;
   if(r.kind==="agent")info=t("i_agent",{x:li(S.secret)});
-  else if(r.kind==="mafia"){const o=r.mafia.filter(x=>x!==i).map(x=>x+1);info=o.length?t("i_mafia",{x:o.join(", ")}):t("i_mafia1")}
+  else if(r.kind==="mafia"){const o=r.mafia.filter(x=>x!==i).map(nm);info=(o.length?t("i_mafia",{x:o.join(", ")}):t("i_mafia1"))+(r.vis?t("i_vis"):"")}
   else if(r.kind==="crew"){const g=WORDS[S.secret.c];info=t("i_crew",{c:li(g.n),x:li(g.w[S.secret.w])})}
   else if(r.kind==="imposter")info=t("i_imposter",{c:li(WORDS[S.secret.c].n)});
   else info=t("i_"+r.kind);
-  return {head:`${t("yourRole")} · ${t("playerWord")} ${i+1}`,big:t("r_"+r.kind),info,foot:[t("fold")]};
+  return {head:`${t("yourRole")} · ${nm(i)}`,big:roleName(i),info,foot:[t("fold")]};
 }
-function winData(){
+const roleName=i=>{const r=S.roles[i];return r.kind==="mafia"&&r.vis&&S.game==="mafia"?t("r_mafiaV"):t("r_"+r.kind)};
+function winData(i){
   const d=new Date().toLocaleDateString(lang==="el"?"el-GR":"en-GB");
-  return {head:"★ DECEIT ★",big:t("winner"),info:`${t(S.game)} · ${t("team")}: ${t(S.win)}`,foot:[d,t("collect")]};
+  return {head:"★ DECEIT ★",big:t("winner"),info:nm(i),foot:[`${t(S.game)} · ${t("team")}: ${t(S.win)}`,d,t("collect")]};
 }
+const winners=()=>S.roles.map((r,i)=>r&&r.side===S.win?i:-1).filter(i=>i>=0);
 const cardHtml=s=>`<div class="pslip"><small>${s.head}</small><strong>${s.big}</strong><hr><p>${s.info}</p><hr>${s.foot.map(f=>`<small>${f}</small>`).join("")}</div>`;
-const winCount=()=>S.roles.filter(r=>r.side===S.win).length;
+const winCount=()=>winners().length;
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 
 /* Bluetooth printing (ESC/POS raster, 58 mm = 384 dots). Best effort: works with many generic BLE thermal printers. */
@@ -337,6 +429,174 @@ function enterFinal(win,roles){
 function finishOnline(win){const roles=S.roles.map(r=>({kind:r.kind,side:r.side}));sendAll({t:"end",win,roles});enterFinal(win,roles)}
 const banner=()=>S.mode==="online"&&S.room?`<div class="panel center"><small>${t("roomCode")}</small><div class="code">${S.room.code}</div><p style="margin:0">${t("joined",{n:S.n})}</p></div>`:"";
 
+/* ---------- Mafia narrator ----------
+   Voice: recorded files first (fill VOICE_FILES later, e.g. n_night:"audio/el/n_night.mp3"),
+   then the Android app's voice (DeceitTTS), then the browser's voice. The line is always shown on screen too. */
+const VOICE_FILES={en:{},el:{}};
+const G={tok:0};
+let ttsCb=null,ttsId=0,sayT=null;
+window.ttsDone=id=>{if(ttsCb&&String(ttsCb.id)===String(id)){const f=ttsCb.f;ttsCb=null;f()}};
+try{window.speechSynthesis&&speechSynthesis.getVoices()}catch(e){}
+function stopVoice(){
+  ttsCb=null;clearTimeout(sayT);
+  try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}
+  try{window.DeceitTTS&&DeceitTTS.stop()}catch(e){}
+  if(G.audio){try{G.audio.pause()}catch(e){}G.audio=null}
+}
+function say(text,key,done){
+  stopVoice();
+  const id=++ttsId,est=1200+text.length*80;let fin=false;
+  const f=()=>{if(fin)return;fin=true;clearTimeout(sayT);ttsCb=null;done()};
+  const later=ms=>{clearTimeout(sayT);sayT=setTimeout(f,ms)};
+  ttsCb={id,f};later(est*2+3000);
+  const file=key&&VOICE_FILES[lang][key];
+  if(file){const a=new Audio(file);G.audio=a;a.onended=f;a.onerror=()=>later(est);a.play().catch(()=>later(est));return}
+  if(window.DeceitTTS){let ok=false;try{ok=DeceitTTS.speak(text,lang,String(id))}catch(e){}if(!ok)later(est);return}
+  if(window.speechSynthesis&&window.SpeechSynthesisUtterance){
+    const vs=speechSynthesis.getVoices(),v=vs.find(v=>(v.lang||"").toLowerCase().startsWith(lang));
+    if(vs.length&&!v){later(est);return}
+    const u=new SpeechSynthesisUtterance(text);u.lang=lang==="el"?"el-GR":"en-GB";if(v)u.voice=v;u.rate=.95;
+    u.onend=()=>window.ttsDone(id);u.onerror=()=>window.ttsDone(id);speechSynthesis.speak(u);return;
+  }
+  later(est);
+}
+/* Quiet night music, made in the browser so no file is needed */
+function musicOn(){
+  if(G.mus)return;
+  try{
+    const c=beep.c||(beep.c=new(window.AudioContext||window.webkitAudioContext)());if(c.resume)c.resume();
+    const g=c.createGain();g.gain.setValueAtTime(0,c.currentTime);g.gain.linearRampToValueAtTime(.035,c.currentTime+3);g.connect(c.destination);
+    const os=[[110,"sine",.5],[164.81,"sine",.35],[220,"triangle",.12]].map(([f,ty,v])=>{const o=c.createOscillator(),og=c.createGain();o.type=ty;o.frequency.value=f;og.gain.value=v;o.connect(og);og.connect(g);o.start();return o});
+    const l=c.createOscillator(),lg=c.createGain();l.frequency.value=.07;lg.gain.value=.4;l.connect(lg);lg.connect(os[1].frequency);l.start();
+    G.mus={c,g,os:[...os,l]};
+  }catch(e){}
+}
+function musicOff(){
+  if(!G.mus)return;const {c,g,os}=G.mus;G.mus=null;
+  try{const n=c.currentTime;g.gain.cancelScheduledValues(n);g.gain.setValueAtTime(g.gain.value,n);g.gain.linearRampToValueAtTime(0,n+1.5);os.forEach(o=>o.stop(n+1.6))}catch(e){}
+}
+async function wake(on){
+  try{if(on){if(!G.wl&&navigator.wakeLock)G.wl=await navigator.wakeLock.request("screen")}else if(G.wl){G.wl.release();G.wl=null}}catch(e){}
+}
+function stopNarr(){G.tok++;clearInterval(G.timer);stopVoice();musicOff();wake(false)}
+const kindOf=i=>S.roles[i].kind,has=k=>S.roles.some(r=>r.kind===k),byPhone=()=>S.modr==="phone";
+const front=(...st)=>G.q.unshift(...st);
+function go(){G.cur=G.q.shift();if(G.cur)play()}
+function play(){
+  const st=G.cur,tok=++G.tok;clearInterval(G.timer);stopVoice();
+  G.phase="speak";G.sel=-1;G.mayorPick=false;
+  if(st.fn){st.fn();go();return}
+  if(st.night)G.label=t("nightN",{n:G.night});if(st.day)G.label=t("dayN",{n:G.night});
+  if(st.music==="on")musicOn();if(st.music==="off")musicOff();
+  const lines=(st.say||[]).map(x=>Array.isArray(x)?[t(x[0],x[1]),null]:[t(x),x]);
+  if(!lines.length&&st.show)G.text=t(st.show);
+  let k=0;
+  const after=()=>{
+    if(tok!==G.tok)return;
+    if(st.wait){
+      G.phase="wait";G.count=st.wait;render();
+      G.timer=setInterval(()=>{if(tok!==G.tok){clearInterval(G.timer);return}G.count--;if(G.count>0)render();else{clearInterval(G.timer);go()}},1000);
+    }else if(st.pick||st.btn){G.phase="act";render()}
+    else go();
+  };
+  const next=()=>{
+    if(tok!==G.tok)return;
+    if(k>=lines.length){after();return}
+    const [tx,key]=lines[k++];G.text=tx;render();
+    say(tx,key,()=>{if(tok===G.tok)setTimeout(next,350)});
+  };
+  next();
+}
+function pickList(st){
+  const al=[...Array(S.n).keys()].filter(i=>G.alive[i]);
+  if(st.pick==="kill")return al.filter(i=>kindOf(i)!=="mafia");
+  if(st.pick==="hunter")return al.filter(i=>i!==st.hunter);
+  return al;
+}
+function winner(){
+  if(G.jWin)return "jester";
+  let k=0,e=0,g=0;
+  S.roles.forEach((r,i)=>{if(!G.alive[i])return;if(r.kind==="mafia"){k++;e++}else if(r.kind==="snitch")e++;else g++});
+  return !k?"town":e>=g?"evil":null;
+}
+const hunterSteps=v=>[{say:[["n_hunter",{x:nm(v)}]],pick:"hunter",hunter:v}];
+function nightSteps(first){
+  const s=[],ph=byPhone(),docIn=S.roles.some((r,i)=>r.kind==="doctor"&&(!ph||G.alive[i]));
+  s.push({say:["n_night"],wait:3,music:"on",night:true});
+  if(first){
+    if(S.roles.filter(r=>r.kind==="mafia").length>1)s.push({say:["n_meet"],wait:5},{say:["n_meetEnd"],wait:1});
+    if(has("snitch"))s.push({say:["n_spy1"],wait:5},{say:["n_spy2"],wait:1});
+    if(has("police"))s.push({say:["n_pol1"],wait:5},{say:["n_pol2"],wait:1});
+  }
+  s.push(ph?{say:["n_kill","n_killTap"],pick:"kill"}:{say:["n_kill"],wait:15},{say:["n_killEnd"],wait:2});
+  if(docIn)s.push(ph?{say:["n_doc","n_docTap"],pick:"save"}:{say:["n_doc"],wait:10},{say:["n_docEnd"],wait:2});
+  if(ph)s.push({say:["n_day"],music:"off",day:true},{fn:morning});
+  else s.push({say:["n_day","n_modTells"],music:"off",day:true},{say:["n_discuss"],btn:"nextNight",day:true});
+  return s;
+}
+function morning(){
+  const v=G.victim,died=v>=0&&v!==G.saved,s=[];
+  G.lastSaved=G.saved;G.victim=-1;G.saved=-1;
+  if(died){G.alive[v]=false;s.push({say:[["n_died",{x:nm(v)}]]});if(kindOf(v)==="hunter")s.push(...hunterSteps(v))}
+  else s.push({say:["n_nobody"]});
+  s.push({fn:()=>check("day")});
+  front(...s);
+}
+function check(cont){
+  const w=winner();
+  if(w)front({say:["n_win_"+w],music:"off"},{fn:()=>{stopNarr();Object.assign(S,{win:w,auto:true,screen:"result"});render();window.scrollTo(0,0)}});
+  else if(cont==="day")front({say:["n_discussP"],pick:"vote",day:true});
+  else{G.night++;front(...nightSteps(false))}
+}
+function startNarr(){
+  stopNarr();
+  Object.assign(G,{q:[],cur:null,alive:Array(S.n).fill(true),night:1,victim:-1,saved:-1,lastSaved:-1,mayor:-1,jWin:false,paused:false,text:"",label:"",phase:"speak",showRoles:false});
+  G.q.push({say:["n_welcome"]},{say:["n_r_mafia"]});
+  ["police","snitch","doctor","mayor","hunter","jester"].forEach(k=>{if(has(k))G.q.push({say:["n_r_"+k]})});
+  G.q.push({show:"n_ready",btn:"startNight"},...nightSteps(true));
+  S.screen="narr";S.auto=false;wake(true);go();window.scrollTo(0,0);
+}
+function pickDone(){
+  const st=G.cur,i=G.sel;if(i===-1)return;
+  if(st.pick==="kill")G.victim=i;
+  else if(st.pick==="save")G.saved=i;
+  else if(st.pick==="hunter"){G.alive[i]=false;front({say:[["n_took",{x:nm(i)}]]})}
+  else if(st.pick==="vote"){
+    if(i===-2)front({say:["n_noVote"]},{fn:()=>check("night")});
+    else{
+      G.alive[i]=false;if(kindOf(i)==="jester")G.jWin=true;
+      front({say:[["n_out",{x:nm(i)}]]},...(kindOf(i)==="hunter"&&!G.jWin?hunterSteps(i):[]),{fn:()=>check("night")});
+    }
+  }
+  go();
+}
+function narrHtml(){
+  const st=G.cur||{};
+  let h=`<p class="center who" style="margin:0">${G.label||""}</p><div class="panel center"><p class="say">${G.text||""}</p></div>`;
+  if(G.paused)h+="";
+  else if(G.phase==="wait")h+=`<div class="big sm" role="timer">${G.count}</div>`;
+  else if(G.phase==="act"&&st.btn)h+=`<button class="btn" data-a="nbtn">${t(st.btn)}</button>`;
+  else if(G.phase==="act"&&st.pick){
+    if(G.mayorPick){
+      h+=`<h2>${t("whoDeclares")}</h2><div class="picks">`+pickList(st).map(i=>`<button class="chip" data-a="mayorIs" data-v="${i}">${nm(i)}</button>`).join("")+`</div><button class="btn alt" data-a="mayorCancel">${t("cancel")}</button>`;
+    }else{
+      h+=`<div class="picks">`+pickList(st).map(i=>{const no=st.pick==="save"&&i===G.lastSaved;return `<button class="chip" data-a="sel" data-v="${i}" aria-pressed="${G.sel===i}"${no?" disabled":""}>${nm(i)}${no?` <small>(${t("savedLast")})</small>`:""}</button>`}).join("")
+        +(st.pick==="vote"?`<button class="chip" data-a="sel" data-v="-2" aria-pressed="${G.sel===-2}">${t("noOne")}</button>`:"")+`</div>`
+        +`<button class="btn" data-a="pickOk"${G.sel===-1?" disabled":""}>${t("confirm")}</button>`;
+      if(st.pick==="vote"&&has("mayor")){
+        h+=G.mayor>=0?`<p class="center who" style="margin-top:1rem">${t("mayorIs",{x:nm(G.mayor)})}</p>`
+          :`<button class="btn alt" data-a="mayorAsk">${t("declare")}</button>`;
+      }
+    }
+  }
+  h+=`<div class="ctrl"><button class="btn alt" data-a="${G.paused?"nresume":"npause"}">${t(G.paused?"resume":"pause")}</button><button class="btn alt" data-a="nrepeat">${t("repeat")}</button></div>`;
+  if(!byPhone()){
+    h+=`<button class="btn alt" data-a="modRoles">${t(G.showRoles?"hideRoles":"modRoles")}</button>`;
+    if(G.showRoles)h+=`<ul class="list" style="margin-top:1rem">`+S.roles.map((r,i)=>`<li>${nm(i)}: ${roleName(i)}</li>`).join("")+`</ul>`;
+  }
+  return h+`<button class="btn alt" data-a="end">${t("end")}</button>`;
+}
+
 /* Install as an app (PWA) */
 let deferred=null;
 const standalone=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone;
@@ -380,7 +640,7 @@ function render(){
   }else if(S.screen==="ofinal"){
     const me=S.roles[S.me],won=me.side===S.win;let n=0;try{n=+localStorage.getItem("deceit-wins")||0}catch(e){}
     h=`<h1>${won?t("youWon"):t("youLost")}</h1><p class="center">${t("winnerTeam",{side:t(S.win)})}</p>`
-      +(won?cardHtml(winData())+`<p class="center">${t("collected",{n})}</p>`:"")
+      +(won?cardHtml(winData(S.me))+`<p class="center">${t("collected",{n})}</p>`:"")
       +`<h2>${t("reveal")}</h2><ul class="list">`+S.final.map((r,i)=>`<li>${t("playerWord")} ${i+1}: ${t("r_"+r.kind)}</li>`).join("")+`</ul>`
       +(S.isHost?`<button class="btn" data-a="oagain">${t("again")}</button>`:"");
   }else if(S.screen==="pick"){
@@ -388,11 +648,12 @@ function render(){
   }else if(S.screen==="setup"){
     const over=S.game==="mafia"&&citizens()<0,bad=over||(S.mode==="online"&&S.n<minN());
     h=`<button class="btn alt back" data-a="back">← ${t("back")}</button><h1>${t(S.game)}</h1><p>${t(S.game+"D")}</p>
-    ${S.mode==="online"?banner()+(S.n<minN()?`<p class="warn">${t("needMore",{n:minN()})}</p>`:""):`<h2>${t("players")}</h2><div class="row">${stepper("p",S.n)}</div>`}`;
+    ${S.mode==="online"?banner()+(S.n<minN()?`<p class="warn">${t("needMore",{n:minN()})}</p>`:""):`<h2>${t("players")}</h2><div class="row">${stepper("p",S.n)}</div><h2>${t("names")}</h2><div class="nms">`+[...Array(S.n).keys()].map(i=>`<input class="nm" id="nm${i}" data-i="${i}" value="${S.names[i]||""}" placeholder="${t("playerWord")} ${i+1}" maxlength="16" autocomplete="off" aria-label="${t("playerWord")} ${i+1}">`).join("")+`</div>`}`;
     if(S.game==="spy")h+=`<h2>${t("cats")}</h2>`+chips(SPYCATS,S.spyCats);
     if(S.game==="imposter")h+=`<h2>${t("cats")}</h2>`+chips(WORDS,S.impCats);
     if(S.game==="mafia"){
-      h+=`<h2>${t("roles")}</h2><p>${t("modHint")}</p><div class="row"><span>${t("mafia")}</span>${stepper("m",mC())}</div><div class="roles">`
+      h+=`<h2>${t("modWho")}</h2><div class="chips"><button class="chip" data-a="modr" data-v="phone" aria-pressed="${S.modr==="phone"}">${t("modPhone")}</button><button class="chip" data-a="modr" data-v="human" aria-pressed="${S.modr==="human"}">${t("modHuman")}</button></div><p style="margin-top:.7rem">${t(S.modr==="phone"?"modPhoneD":"modHumanD")}</p>
+      <h2>${t("roles")}</h2><div class="row"><span>${t("killers")}</span>${stepper("m",mC())}</div><div class="roles">`
         +ROLES.map(r=>`<label class="chk"><input type="checkbox" data-role="${r}" id="r-${r}"${S.roleOn[r]?" checked":""}><span><b>${t(r)}</b><small>${t("d_"+r)}</small></span></label>`).join("")
         +`</div><p class="${over?"warn":"center"}" style="margin-top:1rem">${over?t("tooMany"):t("citizens",{n:citizens()})}</p>`;
     }
@@ -400,15 +661,20 @@ function render(){
     <button class="btn" data-a="start"${bad?" disabled":""}>${t("start")}</button>`;
   }else if(S.screen==="hand"){
     const a=S.i+1;
-    h=`<h1><span class="who">${t("pl",{a,b:S.n})}</span></h1>`;
-    if(S.phase==="ready")h+=`<p>${t(scr()?"grabS":"grab",{a})}</p><p>${t(scr()?"pressS":"pressHint",{s:S.secs})}</p><button class="btn" data-a="print">${t(scr()?"showSlip":"print")}</button>`;
+    h=`<h1><span class="who">${t("pl",{n:nm(S.i),a,b:S.n})}</span></h1>`;
+    if(S.phase==="ready")h+=`<p>${t(scr()?"grabS":"grab",{a:nm(S.i)})}</p><p>${t(scr()?"pressS":"pressHint",{s:S.secs})}</p><button class="btn" data-a="print">${t(scr()?"showSlip":"print")}</button>`;
     else if(S.phase==="count")h+=`<p class="center">${t(scr()?"showingIn":"printingIn")}</p><div class="big" role="timer" aria-live="assertive">${S.count}</div>`;
     else h+=`<p>${t(scr()?"readyS":"ready")}</p>`+(scr()?cardHtml(slipData(S.i)):"")+`<button class="btn" data-a="next">${t(scr()?"hide":"next")}</button>`;
+  }else if(S.screen==="narr"){
+    h=narrHtml();
   }else if(S.screen==="play"){
     h=`<h1>${t("go")}</h1><button class="btn" data-a="end">${t("end")}</button>`;
   }else{
-    h=`<h1>${t("who")}</h1><div class="sides">`+sides().map(s=>`<button class="btn${S.win===s?"":" alt"}" data-a="side" data-v="${s}">${t(s)}</button>`).join("")+`</div>`;
-    if(S.win&&S.mode!=="online")h+=`<p class="center" style="margin-top:1.4rem">${t("winCount",{n:winCount(),side:t(S.win)})}<br><b>${t("collect")}</b></p>`+(scr()?cardHtml(winData()):`<button class="btn" data-a="printWin">${t("printWin")}</button>`);
+    h=S.auto?`<h1>${t("n_win_"+S.win)}</h1>`:`<h1>${t("who")}</h1><div class="sides">`+sides().map(s=>`<button class="btn${S.win===s?"":" alt"}" data-a="side" data-v="${s}">${t(s)}</button>`).join("")+`</div>`;
+    if(S.win&&S.mode!=="online"){
+      h+=`<p class="center" style="margin-top:1.4rem">${t("whoWon")}: <b class="who">${winners().map(nm).join(", ")}</b><br>${t("winCount",{n:winCount(),side:t(S.win)})}<br><b>${t("collect")}</b></p>`+(scr()?winners().map(i=>cardHtml(winData(i))).join(""):`<button class="btn" data-a="printWin">${t("printWin")}</button>`);
+      h+=`<h2>${t("reveal")}</h2><ul class="list">`+S.roles.map((r,i)=>`<li>${nm(i)}: ${roleName(i)}</li>`).join("")+`</ul>`;
+    }
     h+=S.mode==="online"?`<button class="btn alt" data-a="toPlay">${t("back")}</button>`:`<button class="btn alt" data-a="again">${t("again")}</button>`;
   }
   app.innerHTML=h;
@@ -428,7 +694,7 @@ const act={
   mode:v=>{S.mode=v;render()},
   connect:()=>connect(),
   cont:()=>{S.screen=S.mode==="online"?"online":"pick";S.onMsg="";render();window.scrollTo(0,0)},
-  backMode:()=>{leave();S.screen="mode";render()},
+  backMode:()=>{leave();stopNarr();S.screen="mode";render()},
   game:v=>{S.game=v;if(S.mode!=="online")S.n=Math.max(S.n,minN());S.screen="setup";render();window.scrollTo(0,0)},
   back:()=>{S.screen="pick";render()},
   pd:()=>{S.n=Math.max(minN(),S.n-1);render()},
@@ -451,13 +717,27 @@ const act={
     },1000);
   },
   next:()=>{
-    if(S.i+1>=S.n){S.screen="play"}else{S.i++;S.phase="ready"}
+    if(S.i+1>=S.n){if(S.game==="mafia"){startNarr();return}S.screen="play"}else{S.i++;S.phase="ready"}
     render();window.scrollTo(0,0);
   },
-  end:()=>{S.screen="result";S.win=null;render()},
+  end:()=>{stopNarr();S.screen="result";S.win=null;S.auto=false;render();window.scrollTo(0,0)},
+  modr:v=>{S.modr=v;render()},
+  nbtn:()=>{const st=G.cur;if(st.btn==="nextNight"){G.night++;front(...nightSteps(false))}go()},
+  sel:v=>{G.sel=+v;render()},
+  pickOk:()=>pickDone(),
+  npause:()=>{G.paused=true;G.tok++;clearInterval(G.timer);stopVoice();render()},
+  nresume:()=>{G.paused=false;play()},
+  nrepeat:()=>{G.paused=false;play()},
+  modRoles:()=>{G.showRoles=!G.showRoles;render()},
+  mayorAsk:()=>{G.mayorPick=true;render()},
+  mayorCancel:()=>{G.mayorPick=false;render()},
+  mayorIs:v=>{
+    const i=+v,ok=kindOf(i)==="mayor";if(ok)G.mayor=i;G.mayorPick=false;
+    G.text=t(ok?"n_mayorYes":"n_mayorNo",{x:nm(i)});render();say(G.text,null,()=>{});
+  },
   side:v=>{if(S.mode==="online"){finishOnline(v);return}S.win=v;render()},
-  printWin:()=>{doPrint(Array(winCount()).fill(winData()))},
-  again:()=>{clearInterval(S.timer);S.screen="pick";render()}
+  printWin:()=>{doPrint(winners().map(winData))},
+  again:()=>{clearInterval(S.timer);stopNarr();S.auto=false;S.screen="pick";render()}
 };
 app.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(b&&!b.disabled)act[b.dataset.a](b.dataset.v)});
 app.addEventListener("change",e=>{
@@ -465,7 +745,7 @@ app.addEventListener("change",e=>{
   if(x.id==="secs")S.secs=+x.value;
   else if(x.dataset.role){S.roleOn[x.dataset.role]=x.checked;render()}
 });
-app.addEventListener("input",e=>{if(e.target.id==="code"){e.target.value=e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,"");S.codeIn=e.target.value}});
+app.addEventListener("input",e=>{if(e.target.classList.contains("nm")){const v=e.target.value.replace(/[<>&"]/g,"");if(v!==e.target.value)e.target.value=v;S.names[+e.target.dataset.i]=v}if(e.target.id==="code"){e.target.value=e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,"");S.codeIn=e.target.value}});
 document.querySelector(".lang").addEventListener("click",e=>{const b=e.target.closest("[data-l]");if(!b)return;lang=b.dataset.l;try{localStorage.setItem("deceit-lang",lang)}catch(x){}render()});
 render();
 </script>
