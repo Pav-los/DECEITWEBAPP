@@ -43,6 +43,13 @@ p{margin:0 0 1rem}
 .game span{font-size:1.02rem}
 .game:hover{border-color:var(--gold)}
 .game[aria-pressed=true]{border-color:var(--gold)}
+.game.pic{display:flex;align-items:center;gap:1rem}
+.game.pic img{width:88px;height:88px;border-radius:14px;border:2px solid var(--gold);flex:none;object-fit:cover}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.modes .game{text-align:center;padding:1rem .8rem}
+.modes svg{display:block;width:100%;max-width:150px;height:auto;margin:0 auto .6rem}
+.modes .game[aria-pressed=true]{background:#1d3352}
+@media(max-width:360px){.modes{grid-template-columns:1fr}}
 .panel{background:var(--navy2);border-radius:16px;padding:1rem 1.2rem;margin-top:1rem}
 .code{font-family:var(--mono);font-size:3rem;letter-spacing:.3em;color:var(--gold);text-align:center;font-weight:700;padding-left:.3em}
 input.txt{width:100%;font:inherit;font-size:1.6rem;text-align:center;letter-spacing:.3em;text-transform:uppercase;padding:.8rem;border-radius:14px;border:2px solid var(--gold);background:var(--navy);color:#fff}
@@ -152,6 +159,10 @@ const WORDS=[
  {n:["Sports","Αθλήματα"],w:[["Football","Ποδόσφαιρο"],["Basketball","Μπάσκετ"],["Swimming","Κολύμβηση"],["Tennis","Τένις"],["Volleyball","Βόλεϊ"],["Cycling","Ποδηλασία"]]},
  {n:["Holidays","Γιορτές"],w:[["Christmas tree","Χριστουγεννιάτικο δέντρο"],["Gift","Δώρο"],["Snowman","Χιονάνθρωπος"],["Fireworks","Πυροτεχνήματα"],["Santa Claus","Άγιος Βασίλης"],["Fireplace","Τζάκι"]]}
 ];
+/* Mode pictures: small thermal printer with a slip next to a phone, and a phone on its own */
+const PHONE=(x,y)=>`<g transform="translate(${x} ${y})"><rect width="44" height="80" rx="8" fill="#0f1b2d" stroke="#c9a55c" stroke-width="3"/><rect x="5" y="9" width="34" height="58" rx="3" fill="#2a4166"/><rect x="18" y="72" width="8" height="3" rx="1.5" fill="#c9a55c"/></g>`;
+const PIC_PRINTER=`<svg viewBox="0 0 150 100" aria-hidden="true"><path d="M30 18h40v34H30z" fill="#f7f3e8"/><path d="M38 26h24M38 33h18M38 40h22" stroke="#1b1b1f" stroke-width="3" stroke-linecap="round"/><rect x="14" y="46" width="72" height="44" rx="12" fill="#e9e4d6" stroke="#c9a55c" stroke-width="3"/><rect x="24" y="44" width="52" height="6" rx="3" fill="#1b1b1f"/><circle cx="72" cy="76" r="5" fill="#8e1b2b"/><rect x="24" y="72" width="30" height="6" rx="3" fill="#c8d0dc"/>${PHONE(98,14)}<path d="M108 42h24M108 50h16" stroke="#c9a55c" stroke-width="3" stroke-linecap="round"/></svg>`;
+const PIC_PHONE=`<svg viewBox="0 0 150 100" aria-hidden="true">${PHONE(53,10)}<rect x="62" y="28" width="26" height="30" rx="2" fill="#f7f3e8"/><path d="M67 36h16M67 43h12M67 50h14" stroke="#1b1b1f" stroke-width="2.5" stroke-linecap="round"/></svg>`;
 const GAMES=["spy","mafia","imposter"],ROLES=["detective","doctor","vigilante","jester"];
 
 let lang=(navigator.language||"").startsWith("el")?"el":"en";
@@ -349,7 +360,7 @@ function render(){
   const fid=document.activeElement&&document.activeElement.id;
   let h="";
   if(S.screen==="mode"){
-    h=`<h1>${t("modeQ")}</h1><div class="games"><button class="game" id="m-p" data-a="mode" data-v="printer" aria-pressed="${S.mode==="printer"}"><b>${t("hasP")}</b><span>${t("hasPD")}</span></button><button class="game" id="m-s" data-a="mode" data-v="screen" aria-pressed="${S.mode==="screen"}"><b>${t("noP")}</b><span>${t("noPD")}</span></button><button class="game" id="m-o" data-a="mode" data-v="online" aria-pressed="${S.mode==="online"}"><b>${t("modeO")}</b><span>${t("modeOD")}</span></button></div>`;
+    h=`<h1>${t("modeQ")}</h1><div class="modes"><button class="game" id="m-p" data-a="mode" data-v="printer" aria-pressed="${S.mode==="printer"}">${PIC_PRINTER}<b>${t("hasP")}</b><span>${t("hasPD")}</span></button><button class="game" id="m-s" data-a="mode" data-v="screen" aria-pressed="${S.mode==="screen"}">${PIC_PHONE}<b>${t("noP")}</b><span>${t("noPD")}</span></button></div>`;
     if(S.mode==="printer")h+=`<div class="panel"><button class="btn" id="conn" data-a="connect" style="margin-top:0">${t("connect")}</button><p class="center" role="status" style="margin:.8rem 0 0">${btStatus()}</p></div>`;
     h+=installHtml();
     if(S.mode)h+=`<button class="btn" data-a="cont">${t("continue")}</button>`;
@@ -373,7 +384,7 @@ function render(){
       +`<h2>${t("reveal")}</h2><ul class="list">`+S.final.map((r,i)=>`<li>${t("playerWord")} ${i+1}: ${t("r_"+r.kind)}</li>`).join("")+`</ul>`
       +(S.isHost?`<button class="btn" data-a="oagain">${t("again")}</button>`:"");
   }else if(S.screen==="pick"){
-    h=`<button class="btn alt back" data-a="backMode">← ${t("back")}</button>${banner()}<h1>${t("pick")}</h1><div class="games">`+GAMES.map(g=>`<button class="game" data-a="game" data-v="${g}"><b>${t(g)}</b><span>${t(g+"D")}</span></button>`).join("")+`</div>`;
+    h=`<button class="btn alt back" data-a="backMode">← ${t("back")}</button>${banner()}<h1>${t("pick")}</h1><div class="games">`+GAMES.map(g=>`<button class="game pic" data-a="game" data-v="${g}"><img src="images/${g}.webp" alt=""><span><b>${t(g)}</b><span>${t(g+"D")}</span></span></button>`).join("")+`</div>`;
   }else if(S.screen==="setup"){
     const over=S.game==="mafia"&&citizens()<0,bad=over||(S.mode==="online"&&S.n<minN());
     h=`<button class="btn alt back" data-a="back">← ${t("back")}</button><h1>${t(S.game)}</h1><p>${t(S.game+"D")}</p>
