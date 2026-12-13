@@ -88,6 +88,21 @@ input.nm:focus{border-color:var(--gold)}
 .picks{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}
 .picks .chip{font-size:1.2rem;padding:.7rem 1.2rem}
 .chip:disabled{opacity:.45}
+.prow{display:flex;align-items:center;gap:.6rem;padding:.45rem 0;border-bottom:1px solid #2a4166}
+.prow:last-child{border-bottom:0}
+.prow .pn{flex:1;color:#fff;font-weight:700;overflow-wrap:anywhere}
+.prow .pp{color:var(--gold);font-weight:800;white-space:nowrap}
+.xb{background:none;border:2px solid #5a6a82;color:var(--mist);border-radius:50%;width:38px;height:38px;cursor:pointer;flex:none;font-size:1.1rem}
+.addrow{display:flex;gap:.6rem;margin-top:.8rem}
+.addrow input{flex:1;min-width:0}
+.addrow .btn{width:auto;margin:0;padding:.6rem 1.1rem;font-size:1.05rem}
+.gwrap{position:relative}
+.rulesb{position:absolute;right:.7rem;top:.7rem;background:var(--navy);border:2px solid var(--gold);color:var(--gold);border-radius:999px;padding:.25rem .8rem;font-weight:700;font-size:.95rem;cursor:pointer}
+.game.pic b{padding-right:5.5rem}
+.rules{background:var(--navy2);border-radius:16px;padding:1rem 1.2rem}
+.rules .list{margin:.5rem 0 1rem}
+textarea.ta{width:100%;min-height:9rem;font:inherit;font-size:1.05rem;padding:.6rem .8rem;border-radius:12px;border:2px solid var(--mist);background:var(--navy);color:#fff;margin-top:.5rem}
+.gh{font-family:var(--serif);color:#fff;margin:1rem 0 0;font-size:1.1rem}
 .ctrl{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
 .ctrl .btn{margin-top:1.4rem}
 @media print{
@@ -252,18 +267,55 @@ n_killP:"Δολοφόνοι, ανοίξτε τα μάτια και δείξτε 
 n_docP:"Γιατρέ, άνοιξε τα μάτια και δείξε με το χέρι ποιον θα σώσεις.",n_tapDoc:"{x}, πάτα στο κινητό ποιον διάλεξε ο γιατρός.",
 n_hunterP:"Ήταν ο κυνηγός! {x}, δείξε με το χέρι ποιον παίρνεις μαζί σου.",n_tapHunter:"{x}, πάτα στο κινητό ποιον διάλεξε ο κυνηγός."
 });
-const SPYCATS=[
+Object.assign(L.en,{
+pts:"Players and points",addP:"Add player",addPh:"Name",noPlayers:"Add the players’ names to start.",newNight:"New game night",newSure:"Sure? All points will be erased. Tap again.",remove:"Remove",
+whoPlays:"Who plays this game?",needP:"At least {n} players are needed. Tap names to add them.",ptsN:"{n} pts",ptsN1:"1 pt",plusPts:"+{n} points",plusPts1:"+1 point",ptsWon:"Points from this game",
+rulesB:"Rules",editCats:"Edit categories",catName:"Category name",catItemsSpy:"Places (one per line)",catItemsImp:"Words (one per line)",addCat:"Add category",delCat:"Delete category",save:"Save",resetCats:"Reset to the original",resetSure:"Sure? Your own categories will be erased. Tap again.",
+minutes:"Minutes",spies:"Number of spies",rounds:"Rounds",
+s_start:"{x} starts. Ask a question to anyone you like.",s_min:"One minute left.",s_time:"Time is up. Vote for who you think the spy is.",voteNow:"Vote now",
+g_vote:"Vote, then tap who was voted out.",s_found:"You found a spy! {x}, choose where you think you are.",s_wrong:"Wrong! {x} is not a spy. The spies win.",
+s_right:"Correct! The place was {x}. The spy wins.",s_miss:"Wrong guess. The place was {x}. Everyone else wins.",
+i_start:"{x} starts. Going round in order, everyone says one word about the secret word.",i_round:"Round {n}. {x} starts again.",i_vote:"Time to vote. Who is the imposter?",endRound:"End of round",roundN:"Round {n} of {m}",
+i_found:"You found the imposter! {x}, choose the secret word.",i_wrong:"Wrong! {x} is not the imposter. The imposter wins.",
+i_right:"Correct! The word was {x}. The imposter wins.",i_miss:"Wrong guess. The word was {x}. Everyone else wins.",
+r_spy2:"SPY",i_spy2:"You don’t know the place. There is one more spy, but you don’t know who.",
+rules_spy:"<p>Everyone gets the same secret place, except the spy, who doesn’t know it.</p><ol class='list'><li>The phone picks who starts. That player asks anyone a question about the place, for example “How often do you come here?”.</li><li>Whoever answers asks the next question to someone else.</li><li>Show you know the place without naming it. The spy listens and tries to blend in.</li><li>Vote when time runs out, or earlier with “Vote now”.</li></ol><p><b>Who wins:</b> if you vote out the spy, the spy gets one guess at the place. A right guess wins for the spy (2 points); a wrong guess wins for everyone else (1 point each). If you vote out the wrong player, the spy wins (3 points).</p><p><b>Optional:</b> each player can also invent who they are at the place (doctor, patient, visitor…) and answer in character.</p>",
+rules_mafia:"<p>The Mafia hides among the town. The phone is the narrator.</p><ol class='list'><li>Everyone reads their slip in secret.</li><li>With the phone as moderator, the game starts with a vote: the first player out holds the phone and taps what the others point to at night.</li><li>At night the Mafia chooses a victim, and the doctor can save someone.</li><li>In the morning, talk and vote someone out.</li></ol><p><b>Who wins:</b> the town wins when all Mafia members are out. The Mafia wins when the Mafia and the snitch are as many as everyone else. The jester wins alone if voted out.</p><p><b>Points:</b> Mafia and snitch 2 each, town 1 each, jester 3.</p>",
+rules_imposter:"<p>Everyone gets the same secret word and its category, except the imposter, who only knows the category.</p><ol class='list'><li>The phone picks who starts. Going round in order, each player says one word about the secret word.</li><li>Don’t make it too obvious, or the imposter will guess the word.</li><li>After the rounds, vote for who you think the imposter is.</li></ol><p><b>Who wins:</b> if you vote out the imposter, they get one guess at the word. A right guess wins for the imposter (2 points); a wrong guess wins for everyone else (1 point each). If you vote out the wrong player, the imposter wins (3 points).</p>"
+});
+Object.assign(L.el,{
+pts:"Παίκτες και πόντοι",addP:"Προσθήκη παίκτη",addPh:"Όνομα",noPlayers:"Πρόσθεσε τα ονόματα των παικτών για να ξεκινήσετε.",newNight:"Νέα βραδιά",newSure:"Σίγουρα; Θα σβηστούν όλοι οι πόντοι. Πάτα ξανά.",remove:"Αφαίρεση",
+whoPlays:"Ποιοι παίζουν σε αυτό το παιχνίδι;",needP:"Χρειάζονται τουλάχιστον {n} παίκτες. Πάτα τα ονόματα για να τους προσθέσεις.",ptsN:"{n} πόντοι",ptsN1:"1 πόντος",plusPts:"+{n} πόντοι",plusPts1:"+1 πόντος",ptsWon:"Πόντοι από αυτό το παιχνίδι",
+rulesB:"Κανόνες",editCats:"Επεξεργασία κατηγοριών",catName:"Όνομα κατηγορίας",catItemsSpy:"Μέρη (ένα σε κάθε γραμμή)",catItemsImp:"Λέξεις (μία σε κάθε γραμμή)",addCat:"Νέα κατηγορία",delCat:"Διαγραφή κατηγορίας",save:"Αποθήκευση",resetCats:"Επαναφορά στις αρχικές",resetSure:"Σίγουρα; Οι δικές σας κατηγορίες θα σβηστούν. Πάτα ξανά.",
+minutes:"Λεπτά",spies:"Πόσοι κατάσκοποι",rounds:"Γύροι",
+s_start:"Ξεκινά: {x}. Κάνε μια ερώτηση σε όποιον θέλεις.",s_min:"Έμεινε ένα λεπτό.",s_time:"Τέλος χρόνου. Ψηφίστε ποιος πιστεύετε ότι είναι ο κατάσκοπος.",voteNow:"Ψηφοφορία τώρα",
+g_vote:"Ψηφίστε και μετά πατήστε ποιος βγήκε.",s_found:"Βρήκατε κατάσκοπο! {x}, διάλεξε πού πιστεύεις ότι βρίσκεστε.",s_wrong:"Λάθος! {x} δεν είναι κατάσκοπος. Κερδίζουν οι κατάσκοποι.",
+s_right:"Σωστά! Το μέρος ήταν: {x}. Κερδίζει ο κατάσκοπος.",s_miss:"Λάθος μαντεψιά. Το μέρος ήταν: {x}. Κερδίζουν οι υπόλοιποι.",
+i_start:"Ξεκινά: {x}. Με τη σειρά, ο καθένας λέει μία λέξη για τη μυστική λέξη.",i_round:"Γύρος {n}. Ξεκινά πάλι: {x}.",i_vote:"Ώρα για ψηφοφορία. Ποιος είναι ο απατεώνας;",endRound:"Τέλος γύρου",roundN:"Γύρος {n} από {m}",
+i_found:"Βρήκατε τον απατεώνα! {x}, διάλεξε τη μυστική λέξη.",i_wrong:"Λάθος! {x} δεν είναι ο απατεώνας. Κερδίζει ο απατεώνας.",
+i_right:"Σωστά! Η λέξη ήταν: {x}. Κερδίζει ο απατεώνας.",i_miss:"Λάθος μαντεψιά. Η λέξη ήταν: {x}. Κερδίζουν οι υπόλοιποι.",
+r_spy2:"ΚΑΤΑΣΚΟΠΟΣ",i_spy2:"Δεν ξέρεις το μέρος. Υπάρχει κι άλλος κατάσκοπος, αλλά δεν ξέρεις ποιος.",
+rules_spy:"<p>Όλοι παίρνουν το ίδιο μυστικό μέρος, εκτός από τον κατάσκοπο, που δεν το ξέρει.</p><ol class='list'><li>Το κινητό διαλέγει ποιος ξεκινά. Κάνει μια ερώτηση σε όποιον θέλει για το μέρος, π.χ. «Πόσο συχνά έρχεσαι εδώ;».</li><li>Όποιος απαντά, κάνει την επόμενη ερώτηση σε κάποιον άλλον.</li><li>Δείξε ότι ξέρεις το μέρος χωρίς να το πεις. Ο κατάσκοπος ακούει και προσπαθεί να μην τον καταλάβουν.</li><li>Ψηφίζετε όταν τελειώσει ο χρόνος, ή νωρίτερα με το «Ψηφοφορία τώρα».</li></ol><p><b>Ποιος κερδίζει:</b> αν βγάλετε τον κατάσκοπο, έχει μία μαντεψιά για το μέρος. Αν το βρει, κερδίζει (2 πόντοι). Αν όχι, κερδίζουν οι υπόλοιποι (1 πόντος ο καθένας). Αν βγάλετε λάθος παίκτη, κερδίζει ο κατάσκοπος (3 πόντοι).</p><p><b>Προαιρετικά:</b> ο καθένας μπορεί να σκεφτεί και ποιος είναι μέσα στο μέρος (γιατρός, ασθενής, επισκέπτης…) και να απαντά σαν αυτόν.</p>",
+rules_mafia:"<p>Οι δολοφόνοι κρύβονται ανάμεσα στους πολίτες. Το κινητό είναι ο εκφωνητής.</p><ol class='list'><li>Ο καθένας διαβάζει κρυφά το χαρτί του.</li><li>Όταν συντονίζει το κινητό, το παιχνίδι ξεκινά με ψηφοφορία: όποιος βγει πρώτος κρατάει το κινητό και τη νύχτα πατάει ό,τι δείχνουν οι άλλοι.</li><li>Τη νύχτα οι δολοφόνοι διαλέγουν θύμα και ο γιατρός μπορεί να σώσει κάποιον.</li><li>Το πρωί συζητάτε και ψηφίζετε ποιος φεύγει.</li></ol><p><b>Ποιος κερδίζει:</b> η πόλη κερδίζει όταν βγουν όλοι οι δολοφόνοι. Οι δολοφόνοι κερδίζουν όταν αυτοί και ο σπιούνος γίνουν όσοι οι υπόλοιποι. Ο παλιάτσος κερδίζει μόνος του αν τον ψηφίσουν.</p><p><b>Πόντοι:</b> δολοφόνοι και σπιούνος 2 ο καθένας, πόλη 1 ο καθένας, παλιάτσος 3.</p>",
+rules_imposter:"<p>Όλοι παίρνουν την ίδια μυστική λέξη και την κατηγορία της, εκτός από τον απατεώνα, που ξέρει μόνο την κατηγορία.</p><ol class='list'><li>Το κινητό διαλέγει ποιος ξεκινά. Με τη σειρά, ο καθένας λέει μία λέξη για τη μυστική λέξη.</li><li>Μην το κάνεις πολύ φανερό, αλλιώς ο απατεώνας θα μαντέψει τη λέξη.</li><li>Μετά τους γύρους, ψηφίζετε ποιος είναι ο απατεώνας.</li></ol><p><b>Ποιος κερδίζει:</b> αν βγάλετε τον απατεώνα, έχει μία μαντεψιά για τη λέξη. Αν τη βρει, κερδίζει (2 πόντοι). Αν όχι, κερδίζουν οι υπόλοιποι (1 πόντος ο καθένας). Αν βγάλετε λάθος παίκτη, κερδίζει ο απατεώνας (3 πόντοι).</p>"
+});
+Object.assign(L.en,{n_win_spy:"The game is over. The spy wins!",n_win_group:"The game is over. Everyone else wins!",n_win_imposter:"The game is over. The imposter wins!",n_win_crew:"The game is over. Everyone else wins!",catsEmpty:"Each category needs a name and at least one line."});
+Object.assign(L.el,{n_win_spy:"Το παιχνίδι τελείωσε. Κέρδισε ο κατάσκοπος!",n_win_group:"Το παιχνίδι τελείωσε. Κέρδισαν οι υπόλοιποι!",n_win_imposter:"Το παιχνίδι τελείωσε. Κέρδισε ο απατεώνας!",n_win_crew:"Το παιχνίδι τελείωσε. Κέρδισαν οι υπόλοιποι!",catsEmpty:"Κάθε κατηγορία χρειάζεται όνομα και τουλάχιστον μία γραμμή."});
+const SPYCATS0=[
  {n:["Everyday places","Καθημερινά μέρη"],p:[["School","Σχολείο"],["Hospital","Νοσοκομείο"],["Bank","Τράπεζα"],["Supermarket","Σούπερ μάρκετ"],["Restaurant","Εστιατόριο"],["Cinema","Σινεμά"]]},
  {n:["Adventure","Περιπέτεια"],p:[["Submarine","Υποβρύχιο"],["Space station","Διαστημικός σταθμός"],["Circus","Τσίρκο"],["Zoo","Ζωολογικός κήπος"],["Pirate ship","Πειρατικό πλοίο"],["Desert","Έρημος"]]},
  {n:["Travel","Ταξίδια"],p:[["Airport","Αεροδρόμιο"],["Beach","Παραλία"],["Ski resort","Χιονοδρομικό κέντρο"],["Train station","Σιδηροδρομικός σταθμός"],["Cruise ship","Κρουαζιερόπλοιο"],["Hotel","Ξενοδοχείο"]]}
 ];
-const WORDS=[
+const WORDS0=[
  {n:["Animals","Ζώα"],w:[["Lion","Λιοντάρι"],["Dolphin","Δελφίνι"],["Penguin","Πιγκουίνος"],["Elephant","Ελέφαντας"],["Owl","Κουκουβάγια"],["Giraffe","Καμηλοπάρδαλη"]]},
  {n:["Food","Φαγητό"],w:[["Pizza","Πίτσα"],["Souvlaki","Σουβλάκι"],["Chocolate","Σοκολάτα"],["Watermelon","Καρπούζι"],["Pancake","Τηγανίτα"],["Spaghetti","Μακαρόνια"]]},
  {n:["Jobs","Επαγγέλματα"],w:[["Doctor","Γιατρός"],["Pilot","Πιλότος"],["Teacher","Δάσκαλος"],["Chef","Μάγειρας"],["Farmer","Αγρότης"],["Firefighter","Πυροσβέστης"]]},
  {n:["Sports","Αθλήματα"],w:[["Football","Ποδόσφαιρο"],["Basketball","Μπάσκετ"],["Swimming","Κολύμβηση"],["Tennis","Τένις"],["Volleyball","Βόλεϊ"],["Cycling","Ποδηλασία"]]},
  {n:["Holidays","Γιορτές"],w:[["Christmas tree","Χριστουγεννιάτικο δέντρο"],["Gift","Δώρο"],["Snowman","Χιονάνθρωπος"],["Fireworks","Πυροτεχνήματα"],["Santa Claus","Άγιος Βασίλης"],["Fireplace","Τζάκι"]]}
 ];
+/* Categories: the originals above, or the players' own saved on this phone */
+const loadCats=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));if(Array.isArray(v)&&v.length)return v}catch(e){}return JSON.parse(JSON.stringify(d))};
+let SPYCATS=loadCats("deceit-cats-spy",SPYCATS0),WORDS=loadCats("deceit-cats-imp",WORDS0);
 /* Mode pictures: small thermal printer with a slip next to a phone, and a phone on its own */
 const PHONE=(x,y)=>`<g transform="translate(${x} ${y})"><rect width="44" height="80" rx="8" fill="#0f1b2d" stroke="#c9a55c" stroke-width="3"/><rect x="5" y="9" width="34" height="58" rx="3" fill="#2a4166"/><rect x="18" y="72" width="8" height="3" rx="1.5" fill="#c9a55c"/></g>`;
 const PIC_PRINTER=`<svg viewBox="0 0 150 100" aria-hidden="true"><path d="M30 18h40v34H30z" fill="#f7f3e8"/><path d="M38 26h24M38 33h18M38 40h22" stroke="#1b1b1f" stroke-width="3" stroke-linecap="round"/><rect x="14" y="46" width="72" height="44" rx="12" fill="#e9e4d6" stroke="#c9a55c" stroke-width="3"/><rect x="24" y="44" width="52" height="6" rx="3" fill="#1b1b1f"/><circle cx="72" cy="76" r="5" fill="#8e1b2b"/><rect x="24" y="72" width="30" height="6" rx="3" fill="#c8d0dc"/>${PHONE(98,14)}<path d="M108 42h24M108 50h16" stroke="#c9a55c" stroke-width="3" stroke-linecap="round"/></svg>`;
@@ -273,14 +325,17 @@ const GAMES=["spy","mafia","imposter"],ROLES=["police","snitch","doctor","mayor"
 let lang=(navigator.language||"").startsWith("el")?"el":"en";
 try{const s=localStorage.getItem("deceit-lang");if(s==="en"||s==="el")lang=s}catch(e){}
 const S={screen:"mode",mode:null,dev:null,btMsg:"",game:"spy",n:5,secs:3,i:0,roles:[],secret:null,phase:"ready",count:0,win:null,timer:null,room:null,isHost:false,me:0,onMsg:"",codeIn:"",lobbyN:1,final:null,
-  spyCats:[0,1,2],impCats:[0,1,2,3,4],roleOn:{police:true,snitch:false,doctor:true,mayor:false,hunter:false,jester:false},mCount:null,names:[],modr:"phone",auto:false};
+  spyCats:[0,1,2],impCats:[0,1,2,3,4],roleOn:{police:true,snitch:false,doctor:true,mayor:false,hunter:false,jester:false},mCount:null,names:[],modr:"phone",auto:false,out:[],spyMin:6,spies:1,rounds:2,awarded:{},how:null,sure:"",ed:null,rulesG:null};
 const $=s=>document.querySelector(s),app=$("#app"),pa=$("#printArea");
 const t=(k,v={})=>(L[lang][k]??k).replace(/\{(\w+)\}/g,(m,x)=>v[x]??m);
+let P=[];try{const v=JSON.parse(localStorage.getItem("deceit-players"));if(Array.isArray(v))P=v.filter(x=>x&&typeof x.n==="string").map(x=>({n:x.n,p:+x.p||0}))}catch(e){}
+const saveP=()=>{try{localStorage.setItem("deceit-players",JSON.stringify(P))}catch(e){}};
+const playing=()=>P.filter(x=>!S.out.includes(x.n)).map(x=>x.n);
 const nm=i=>((S.names[i]||"").trim()||t("playerWord")+" "+(i+1));
 const li=a=>a[lang==="el"?1:0],rnd=n=>Math.floor(Math.random()*n);
 const scr=()=>S.mode==="screen",minN=()=>S.game==="mafia"?5:3,autoM=n=>n<=6?1:n<=9?2:3;
 const mC=()=>Math.min(S.mCount??autoM(S.n),Math.max(1,Math.floor((S.n-1)/2)));
-const polOk=()=>mC()>1,specials=()=>ROLES.filter(r=>S.roleOn[r]&&(r!=="police"||polOk())),citizens=()=>S.n-mC()-specials().length;
+const maxSpies=()=>S.n>=6?2:1,polOk=()=>mC()>1,specials=()=>ROLES.filter(r=>S.roleOn[r]&&(r!=="police"||polOk())),citizens=()=>S.n-mC()-specials().length;
 const sides=()=>S.game==="spy"?["spy","group"]:S.game==="mafia"?["evil","town",...(S.roleOn.jester?["jester"]:[])]:["imposter","crew"];
 
 function beep(f,d){try{const c=beep.c||(beep.c=new(window.AudioContext||window.webkitAudioContext)());const o=c.createOscillator(),g=c.createGain();o.frequency.value=f;g.gain.value=.15;o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+d)}catch(e){}}
@@ -289,14 +344,15 @@ function deal(){
   const n=S.n,p=[...Array(n).keys()].sort(()=>Math.random()-.5),r=Array(n);
   if(S.game==="spy"){
     const pool=S.spyCats.flatMap(c=>SPYCATS[c].p);S.secret=pool[rnd(pool.length)];
-    p.forEach((x,k)=>r[x]=k?{kind:"agent",side:"group"}:{kind:"spy",side:"spy"});
+    const ns=Math.min(S.spies,maxSpies());
+    p.forEach((x,k)=>r[x]=k>=ns?{kind:"agent",side:"group"}:{kind:"spy",side:"spy",two:ns>1});
   }else if(S.game==="mafia"){
     const list=[...Array(mC()).fill("mafia"),...specials()];
     while(list.length<n)list.push("citizen");
     p.forEach((x,k)=>{const kind=list[k];r[x]={kind,vis:k===0&&mC()>1,side:kind==="mafia"||kind==="snitch"?"evil":kind==="jester"?"jester":"town"}});
     const ms=r.map((q,i)=>q.kind==="mafia"?i:-1).filter(i=>i>=0);r.forEach(q=>q.mafia=ms);
   }else{
-    S.secret={c:S.impCats[rnd(S.impCats.length)],w:rnd(6)};
+    {const c=S.impCats[rnd(S.impCats.length)];S.secret={c,w:rnd(WORDS[c].w.length)}}
     p.forEach((x,k)=>r[x]=k?{kind:"crew",side:"crew"}:{kind:"imposter",side:"imposter"});
   }
   S.roles=r;
@@ -304,6 +360,7 @@ function deal(){
 function slipData(i){
   const r=S.roles[i];let info;
   if(r.kind==="agent")info=t("i_agent",{x:li(S.secret)});
+  else if(r.kind==="spy")info=t(r.two?"i_spy2":"i_spy");
   else if(r.kind==="mafia"){const o=r.mafia.filter(x=>x!==i).map(nm);info=(o.length?t("i_mafia",{x:o.join(", ")}):t("i_mafia1"))+(r.vis?t("i_vis"):"")}
   else if(r.kind==="crew"){const g=WORDS[S.secret.c];info=t("i_crew",{c:li(g.n),x:li(g.w[S.secret.w])})}
   else if(r.kind==="imposter")info=t("i_imposter",{c:li(WORDS[S.secret.c].n)});
@@ -313,7 +370,18 @@ function slipData(i){
 const roleName=i=>{const r=S.roles[i];return r.kind==="mafia"&&r.vis&&S.game==="mafia"?t("r_mafiaV"):t("r_"+r.kind)};
 function winData(i){
   const d=new Date().toLocaleDateString(lang==="el"?"el-GR":"en-GB");
-  return {head:"★ DECEIT ★",big:t("winner"),info:nm(i),foot:[`${t(S.game)} · ${t("team")}: ${t(S.win)}`,d,t("collect")]};
+  return {head:"★ DECEIT ★",big:t("winner"),info:`${nm(i)} · ${t(ptsFor(i)===1?"plusPts1":"plusPts",{n:ptsFor(i)})}`,foot:[`${t(S.game)} · ${t("team")}: ${t(S.win)}`,d,t("collect")]};
+}
+function ptsFor(i){
+  const w=S.win;
+  if(S.game==="mafia")return w==="evil"?2:w==="jester"?3:1;
+  return w==="spy"||w==="imposter"?(S.how==="guess"?2:3):1;
+}
+function award(){
+  Object.entries(S.awarded).forEach(([n,v])=>{const x=P.find(q=>q.n===n);if(x)x.p-=v});
+  S.awarded={};
+  if(S.win)winners().forEach(i=>{const n=S.names[i],v=ptsFor(i),x=P.find(q=>q.n===n);if(x){x.p+=v;S.awarded[n]=v}});
+  saveP();
 }
 const winners=()=>S.roles.map((r,i)=>r&&r.side===S.win?i:-1).filter(i=>i>=0);
 const cardHtml=s=>`<div class="pslip"><small>${s.head}</small><strong>${s.big}</strong><hr><p>${s.info}</p><hr>${s.foot.map(f=>`<small>${f}</small>`).join("")}</div>`;
@@ -502,14 +570,24 @@ function play(){
   const st=G.cur,tok=++G.tok;clearInterval(G.timer);stopVoice();
   G.phase="speak";G.sel=-1;G.mayorPick=false;
   if(st.fn){st.fn();go();return}
-  if(st.night)G.label=t("nightN",{n:G.night});if(st.day)G.label=t("dayN",{n:G.night});if(st.first)G.label=t("firstVoteL");
+  if(st.night)G.label=t("nightN",{n:G.night});if(st.day)G.label=t("dayN",{n:G.night});if(st.first)G.label=t("firstVoteL");if(st.round)G.label=t("roundN",{n:st.round,m:S.rounds});
   if(st.music==="on")musicOn();if(st.music==="off")musicOff();
-  const lines=(st.say||[]).map(x=>Array.isArray(x)?[t(x[0],x[1]),null]:[t(x),x]);
+  const lines=st.timer&&st.said?[]:(st.say||[]).map(x=>Array.isArray(x)?[t(x[0],x[1]),null]:[t(x),x]);
   if(!lines.length&&st.show)G.text=t(st.show);
   let k=0;
   const after=()=>{
     if(tok!==G.tok)return;
-    if(st.wait){
+    if(st.timer){
+      st.said=true;if(st.left==null)st.left=st.timer;
+      G.phase="timer";render();
+      G.timer=setInterval(()=>{
+        if(tok!==G.tok){clearInterval(G.timer);return}
+        st.left--;
+        if(st.left===60){G.text=t("s_min");say(G.text,"s_min",()=>{})}
+        if(st.left<=0){clearInterval(G.timer);front({say:["s_time"]});go();return}
+        render();
+      },1000);
+    }else if(st.wait){
       G.phase="wait";G.count=st.wait;render();
       G.timer=setInterval(()=>{if(tok!==G.tok){clearInterval(G.timer);return}G.count--;if(G.count>0)render();else{clearInterval(G.timer);go()}},1000);
     }else if(st.pick||st.btn){G.phase="act";render()}
@@ -527,6 +605,7 @@ function pickList(st){
   const al=[...Array(S.n).keys()].filter(i=>G.alive[i]);
   if(st.pick==="kill")return al.filter(i=>kindOf(i)!=="mafia");
   if(st.pick==="hunter")return al.filter(i=>i!==st.hunter);
+  if(st.pick==="gvote")return [...Array(S.n).keys()];
   return al;
 }
 function winner(){
@@ -561,14 +640,35 @@ function morning(){
 }
 function check(cont){
   const w=winner();
-  if(w)front({say:["n_win_"+w],music:"off"},{fn:()=>{stopNarr();Object.assign(S,{win:w,auto:true,screen:"result"});render();window.scrollTo(0,0)}});
+  if(w)front(...endSteps(w));
   else if(cont==="first")front(...nightSteps(true));
   else if(cont==="day")front({say:["n_discussP"],pick:"vote",day:true});
   else{G.night++;front(...nightSteps(false))}
 }
+const endSteps=w=>[{say:["n_win_"+w],music:"off"},{fn:()=>{stopNarr();Object.assign(S,{win:w,auto:true,screen:"result"});award();render();window.scrollTo(0,0)}}];
+function freshG(){Object.assign(G,{q:[],cur:null,alive:Array(S.n).fill(true),night:1,helper:-1,victim:-1,saved:-1,lastSaved:-1,mayor:-1,jWin:false,paused:false,text:"",label:"",phase:"speak",showRoles:false})}
+/* Spy: timer, vote, spy guesses the place. Imposter: rounds, vote, imposter guesses the word. */
+const badKind=()=>S.game==="spy"?"spy":"imposter",badSide=()=>S.game==="spy"?"spy":"imposter",goodSide=()=>S.game==="spy"?"group":"crew";
+function guessOpts(){
+  if(S.game==="spy")return S.spyCats.flatMap(c=>SPYCATS[c].p.map(x=>({l:li(x),g:li(SPYCATS[c].n),ok:li(x)===li(S.secret)})));
+  const c=WORDS[S.secret.c];return c.w.map((x,k)=>({l:li(x),g:li(c.n),ok:k===S.secret.w}));
+}
+function startSpy(){
+  stopNarr();freshG();S.how=null;S.auto=false;
+  const f=rnd(S.n);
+  G.q.push({say:[["s_start",{x:nm(f)}]],timer:S.spyMin*60},{say:["g_vote"],pick:"gvote"});
+  S.screen="narr";wake(true);go();window.scrollTo(0,0);
+}
+function startImp(){
+  stopNarr();freshG();S.how=null;S.auto=false;
+  const f=rnd(S.n);
+  G.q.push({say:[["i_start",{x:nm(f)}]],btn:"endRound",round:1});
+  for(let r=2;r<=S.rounds;r++)G.q.push({say:[["i_round",{n:r,x:nm(f)}]],btn:"endRound",round:r});
+  G.q.push({say:["i_vote","g_vote"],pick:"gvote"});
+  S.screen="narr";wake(true);go();window.scrollTo(0,0);
+}
 function startNarr(){
-  stopNarr();
-  Object.assign(G,{q:[],cur:null,alive:Array(S.n).fill(true),night:1,helper:-1,victim:-1,saved:-1,lastSaved:-1,mayor:-1,jWin:false,paused:false,text:"",label:"",phase:"speak",showRoles:false});
+  stopNarr();freshG();
   G.q.push({say:["n_welcome"]},{say:["n_r_mafia"]});
   ["police","snitch","doctor","mayor","hunter","jester"].forEach(k=>{if(has(k))G.q.push({say:["n_r_"+k]})});
   if(byPhone())G.q.push({say:["n_first"],pick:"vote",first:true});
@@ -577,7 +677,17 @@ function startNarr(){
 }
 function pickDone(){
   const st=G.cur,i=G.sel;if(i===-1)return;
-  if(st.pick==="kill")G.victim=i;
+  if(st.pick==="gvote"){
+    const sp=S.game==="spy";
+    if(kindOf(i)===badKind())front({say:[[sp?"s_found":"i_found",{x:nm(i)}]],pick:"guess"});
+    else{S.how="hidden";front({say:[[sp?"s_wrong":"i_wrong",{x:nm(i)}]]},...endSteps(badSide()))}
+  }
+  else if(st.pick==="guess"){
+    const o=guessOpts(),ans=o.find(x=>x.ok),sp=S.game==="spy";
+    if(o[i].ok){S.how="guess";front({say:[[sp?"s_right":"i_right",{x:ans.l}]]},...endSteps(badSide()))}
+    else front({say:[[sp?"s_miss":"i_miss",{x:ans.l}]]},...endSteps(goodSide()));
+  }
+  else if(st.pick==="kill")G.victim=i;
   else if(st.pick==="save")G.saved=i;
   else if(st.pick==="hunter"){G.alive[i]=false;front({say:[["n_took",{x:nm(i)}]]})}
   else if(st.pick==="vote"){
@@ -592,9 +702,15 @@ function pickDone(){
 }
 function narrHtml(){
   const st=G.cur||{};
-  let h=`<p class="center who" style="margin:0">${G.label||""}</p>`+(byPhone()&&G.helper>=0?`<p class="center" style="margin:0 0 .3rem;font-size:1rem">${t("helperIs",{x:nm(G.helper)})}</p>`:"")+`<div class="panel center"><p class="say">${G.text||""}</p></div>`;
+  let h=`<p class="center who" style="margin:0">${G.label||""}</p>`+(S.game==="mafia"&&byPhone()&&G.helper>=0?`<p class="center" style="margin:0 0 .3rem;font-size:1rem">${t("helperIs",{x:nm(G.helper)})}</p>`:"")+`<div class="panel center"><p class="say">${G.text||""}</p></div>`;
   if(G.paused)h+="";
   else if(G.phase==="wait")h+=`<div class="big sm" role="timer">${G.count}</div>`;
+  else if(G.phase==="timer"){const l=Math.max(0,st.left);h+=`<div class="big sm" role="timer">${Math.floor(l/60)}:${String(l%60).padStart(2,"0")}</div><button class="btn" data-a="voteNow">${t("voteNow")}</button>`}
+  else if(G.phase==="act"&&st.pick==="guess"){
+    let last="";
+    h+=guessOpts().map((o,k)=>{const head=o.g!==last?`${last?"</div>":""}<p class="gh">${o.g}</p><div class="picks" style="margin-top:.5rem">`:"";last=o.g;return head+`<button class="chip" data-a="sel" data-v="${k}" aria-pressed="${G.sel===k}">${o.l}</button>`}).join("")+`</div>`
+      +`<button class="btn" data-a="pickOk"${G.sel===-1?" disabled":""}>${t("confirm")}</button>`;
+  }
   else if(G.phase==="act"&&st.btn)h+=`<button class="btn" data-a="nbtn">${t(st.btn)}</button>`;
   else if(G.phase==="act"&&st.pick){
     if(G.mayorPick){
@@ -610,7 +726,7 @@ function narrHtml(){
     }
   }
   h+=`<div class="ctrl"><button class="btn alt" data-a="${G.paused?"nresume":"npause"}">${t(G.paused?"resume":"pause")}</button><button class="btn alt" data-a="nrepeat">${t("repeat")}</button></div>`;
-  if(!byPhone()){
+  if(S.game==="mafia"&&!byPhone()){
     h+=`<button class="btn alt" data-a="modRoles">${t(G.showRoles?"hideRoles":"modRoles")}</button>`;
     if(G.showRoles)h+=`<ul class="list" style="margin-top:1rem">`+S.roles.map((r,i)=>`<li>${nm(i)}: ${roleName(i)}</li>`).join("")+`</ul>`;
   }
@@ -664,13 +780,31 @@ function render(){
       +`<h2>${t("reveal")}</h2><ul class="list">`+S.final.map((r,i)=>`<li>${t("playerWord")} ${i+1}: ${t("r_"+r.kind)}</li>`).join("")+`</ul>`
       +(S.isHost?`<button class="btn" data-a="oagain">${t("again")}</button>`:"");
   }else if(S.screen==="pick"){
-    h=`<button class="btn alt back" data-a="backMode">← ${t("back")}</button>${banner()}<h1>${t("pick")}</h1><div class="games">`+GAMES.map(g=>`<button class="game pic" data-a="game" data-v="${g}"><img src="images/${g}.webp" alt=""><span><b>${t(g)}</b><span>${t(g+"D")}</span></span></button>`).join("")+`</div>`;
+    const top=Math.max(0,...P.map(x=>x.p)),list=[...P].sort((a,b)=>b.p-a.p);
+    const pts=`<h2>${t("pts")}</h2><div class="panel" style="margin-top:0">`+(P.length?list.map(x=>`<div class="prow"><span class="pn">${x.p&&x.p===top?"👑 ":""}${x.n}</span><span class="pp">${t(x.p===1?"ptsN1":"ptsN",{n:x.p})}</span><button class="xb" data-a="delP" data-v="${P.indexOf(x)}" aria-label="${t("remove")} ${x.n}">✕</button></div>`).join(""):`<p style="margin:0">${t("noPlayers")}</p>`)
+      +`<div class="addrow"><input class="nm" id="newP" maxlength="16" autocomplete="off" placeholder="${t("addPh")}" aria-label="${t("addPh")}"><button class="btn" data-a="addP">${t("addP")}</button></div>`
+      +(P.length?`<button class="btn alt" data-a="newNight">${S.sure==="night"?t("newSure"):t("newNight")}</button>`:"")+`</div>`;
+    h=`<button class="btn alt back" data-a="backMode">← ${t("back")}</button>${banner()}<h1>${t("pick")}</h1><div class="games">`+GAMES.map(g=>`<div class="gwrap"><button class="game pic" data-a="game" data-v="${g}" style="width:100%"><img src="images/${g}.webp" alt=""><span><b>${t(g)}</b><span>${t(g+"D")}</span></span></button><button class="rulesb" data-a="rules" data-v="${g}">${t("rulesB")}</button></div>`).join("")+`</div>`+pts;
+  }else if(S.screen==="rules"){
+    h=`<button class="btn alt back" data-a="toPick">← ${t("back")}</button><h1>${t("rulesB")}: ${t(S.rulesG)}</h1><div class="rules">${t("rules_"+S.rulesG)}</div><button class="btn" data-a="game" data-v="${S.rulesG}">${t("continue")}</button>`;
+  }else if(S.screen==="cats"){
+    const ed=S.ed,isSpy=ed.k==="spy";
+    h=`<button class="btn alt back" data-a="catsBack">← ${t("back")}</button><h1>${t("editCats")}</h1>`
+      +ed.list.map((c,i)=>`<div class="panel"><label><b style="color:#fff">${t("catName")}</b><input class="nm" data-ci="${i}" value="${c.name}" maxlength="30" style="margin-top:.4rem"></label>
+        <label><b style="color:#fff;display:block;margin-top:.8rem">${t(isSpy?"catItemsSpy":"catItemsImp")}</b><textarea class="ta" data-ct="${i}">${c.text}</textarea></label>
+        <button class="btn alt" data-a="delCat" data-v="${i}" style="margin-top:.6rem">${t("delCat")}</button></div>`).join("")
+      +(ed.err?`<p class="warn" role="status">${t("catsEmpty")}</p>`:"")
+      +`<button class="btn alt" data-a="addCat">${t("addCat")}</button><button class="btn" data-a="saveCats">${t("save")}</button>
+      <button class="btn alt" data-a="resetCats">${S.sure==="cats"?t("resetSure"):t("resetCats")}</button>`;
   }else if(S.screen==="setup"){
-    const over=S.game==="mafia"&&citizens()<0,bad=over||(S.mode==="online"&&S.n<minN());
+    if(S.mode!=="online"){S.names=playing();S.n=S.names.length}
+    const over=S.game==="mafia"&&citizens()<0,bad=over||S.n<minN();
     h=`<button class="btn alt back" data-a="back">← ${t("back")}</button><h1>${t(S.game)}</h1><p>${t(S.game+"D")}</p>
-    ${S.mode==="online"?banner()+(S.n<minN()?`<p class="warn">${t("needMore",{n:minN()})}</p>`:""):`<h2>${t("players")}</h2><div class="row">${stepper("p",S.n)}</div><h2>${t("names")}</h2><div class="nms">`+[...Array(S.n).keys()].map(i=>`<input class="nm" id="nm${i}" data-i="${i}" value="${S.names[i]||""}" placeholder="${t("playerWord")} ${i+1}" maxlength="16" autocomplete="off" aria-label="${t("playerWord")} ${i+1}">`).join("")+`</div>`}`;
-    if(S.game==="spy")h+=`<h2>${t("cats")}</h2>`+chips(SPYCATS,S.spyCats);
-    if(S.game==="imposter")h+=`<h2>${t("cats")}</h2>`+chips(WORDS,S.impCats);
+    ${S.mode==="online"?banner()+(S.n<minN()?`<p class="warn">${t("needMore",{n:minN()})}</p>`:""):`<h2>${t("whoPlays")}</h2><div class="chips">`+P.map(x=>`<button class="chip" data-a="tog" data-v="${P.indexOf(x)}" aria-pressed="${!S.out.includes(x.n)}">${x.n}</button>`).join("")+`</div>`+(S.n<minN()?`<p class="warn" style="margin-top:.8rem">${t("needP",{n:minN()})}</p>`:"")}`;
+    if(S.game==="spy")h+=`<h2>${t("cats")}</h2>`+chips(SPYCATS,S.spyCats)+`<button class="btn alt" data-a="editCats">${t("editCats")}</button>
+      <h2>${t("minutes")}</h2><div class="row">${stepper("sm",S.spyMin)}</div>`+(maxSpies()>1?`<h2>${t("spies")}</h2><div class="row">${stepper("sp",Math.min(S.spies,maxSpies()))}</div>`:"");
+    if(S.game==="imposter")h+=`<h2>${t("cats")}</h2>`+chips(WORDS,S.impCats)+`<button class="btn alt" data-a="editCats">${t("editCats")}</button>
+      <h2>${t("rounds")}</h2><div class="row">${stepper("rd",S.rounds)}</div>`;
     if(S.game==="mafia"){
       h+=`<h2>${t("modWho")}</h2><div class="chips"><button class="chip" data-a="modr" data-v="phone" aria-pressed="${S.modr==="phone"}">${t("modPhone")}</button><button class="chip" data-a="modr" data-v="human" aria-pressed="${S.modr==="human"}">${t("modHuman")}</button></div><p style="margin-top:.7rem">${t(S.modr==="phone"?"modPhoneD":"modHumanD")}</p>
       <h2>${t("roles")}</h2><div class="row"><span>${t("killers")}</span>${stepper("m",mC())}</div><div class="roles">`
@@ -692,7 +826,7 @@ function render(){
   }else{
     h=S.auto?`<h1>${t("n_win_"+S.win)}</h1>`:`<h1>${t("who")}</h1><div class="sides">`+sides().map(s=>`<button class="btn${S.win===s?"":" alt"}" data-a="side" data-v="${s}">${t(s)}</button>`).join("")+`</div>`;
     if(S.win&&S.mode!=="online"){
-      h+=`<p class="center" style="margin-top:1.4rem">${t("whoWon")}: <b class="who">${winners().map(nm).join(", ")}</b><br>${t("winCount",{n:winCount(),side:t(S.win)})}<br><b>${t("collect")}</b></p>`+(scr()?winners().map(i=>cardHtml(winData(i))).join(""):`<button class="btn" data-a="printWin">${t("printWin")}</button>`);
+      h+=`<p class="center" style="margin-top:1.4rem">${t("whoWon")}: <b class="who">${winners().map(i=>`${nm(i)} (${t(ptsFor(i)===1?"plusPts1":"plusPts",{n:ptsFor(i)})})`).join(", ")}</b><br>${t("winCount",{n:winCount(),side:t(S.win)})}<br><b>${t("collect")}</b></p>`+(scr()?winners().map(i=>cardHtml(winData(i))).join(""):`<button class="btn" data-a="printWin">${t("printWin")}</button>`);
       h+=`<h2>${t("reveal")}</h2><ul class="list">`+S.roles.map((r,i)=>`<li>${nm(i)}: ${roleName(i)}</li>`).join("")+`</ul>`;
     }
     h+=S.mode==="online"?`<button class="btn alt" data-a="toPlay">${t("back")}</button>`:`<button class="btn alt" data-a="again">${t("again")}</button>`;
@@ -737,17 +871,49 @@ const act={
     },1000);
   },
   next:()=>{
-    if(S.i+1>=S.n){if(S.game==="mafia"){startNarr();return}S.screen="play"}else{S.i++;S.phase="ready"}
+    if(S.i+1>=S.n){if(S.game==="mafia"){startNarr();return}if(S.game==="spy"){startSpy();return}startImp();return}else{S.i++;S.phase="ready"}
     render();window.scrollTo(0,0);
   },
-  end:()=>{stopNarr();S.screen="result";S.win=null;S.auto=false;render();window.scrollTo(0,0)},
+  end:()=>{stopNarr();S.awarded={};S.screen="result";S.win=null;S.auto=false;render();window.scrollTo(0,0)},
   modr:v=>{S.modr=v;render()},
+  voteNow:()=>{G.tok++;clearInterval(G.timer);stopVoice();go()},
+  rules:v=>{S.rulesG=v;S.screen="rules";render();window.scrollTo(0,0)},
+  toPick:()=>{S.screen="pick";render()},
+  addP:()=>{const el=$("#newP"),v=(el.value||"").replace(/[<>&"]/g,"").trim();if(v&&!P.some(x=>x.n.toLowerCase()===v.toLowerCase())){P.push({n:v,p:0});saveP()}render();const e=$("#newP");if(e)e.focus()},
+  delP:v=>{const x=P[+v];if(x){P.splice(+v,1);S.out=S.out.filter(n=>n!==x.n);saveP()}render()},
+  newNight:()=>{if(S.sure!=="night"){S.sure="night";render();clearTimeout(S.sureT);S.sureT=setTimeout(()=>{S.sure="";render()},5000);return}S.sure="";P.forEach(x=>x.p=0);saveP();render()},
+  tog:v=>{const x=P[+v];if(!x)return;S.out=S.out.includes(x.n)?S.out.filter(n=>n!==x.n):[...S.out,x.n];render()},
+  smd:()=>{S.spyMin=Math.max(2,S.spyMin-1);render()},smu:()=>{S.spyMin=Math.min(15,S.spyMin+1);render()},
+  spd:()=>{S.spies=1;render()},spu:()=>{S.spies=maxSpies();render()},
+  rdd:()=>{S.rounds=Math.max(1,S.rounds-1);render()},rdu:()=>{S.rounds=Math.min(3,S.rounds+1);render()},
+  editCats:()=>{const k=S.game==="spy"?"spy":"imp",src=k==="spy"?SPYCATS:WORDS;S.ed={k,err:false,list:src.map(c=>({name:li(c.n),text:(c.p||c.w).map(li).join("\n")}))};S.screen="cats";render();window.scrollTo(0,0)},
+  catsBack:()=>{S.screen="setup";render()},
+  addCat:()=>{S.ed.list.push({name:"",text:""});render();const e=document.querySelector(`[data-ci="${S.ed.list.length-1}"]`);if(e)e.focus()},
+  delCat:v=>{S.ed.list.splice(+v,1);render()},
+  saveCats:()=>{
+    const ed=S.ed,isSpy=ed.k==="spy",src=isSpy?SPYCATS:WORDS,clean=x=>x.replace(/[<>&"]/g,"").trim();
+    const pairs={};src.forEach(c=>{pairs[li(c.n)]=c.n;(c.p||c.w).forEach(x=>pairs[li(x)]=x)});
+    const pair=x=>pairs[x]||[x,x];
+    const out=ed.list.map(c=>({name:clean(c.name),items:c.text.split("\n").map(clean).filter(Boolean)}));
+    if(!out.length||out.some(c=>!c.name||!c.items.length)){ed.err=true;render();return}
+    const data=out.map(c=>isSpy?{n:pair(c.name),p:c.items.map(pair)}:{n:pair(c.name),w:c.items.map(pair)});
+    if(isSpy){SPYCATS=data;S.spyCats=data.map((_,i)=>i)}else{WORDS=data;S.impCats=data.map((_,i)=>i)}
+    try{localStorage.setItem(isSpy?"deceit-cats-spy":"deceit-cats-imp",JSON.stringify(data))}catch(e){}
+    S.screen="setup";render();window.scrollTo(0,0);
+  },
+  resetCats:()=>{
+    if(S.sure!=="cats"){S.sure="cats";render();clearTimeout(S.sureT);S.sureT=setTimeout(()=>{S.sure="";render()},5000);return}
+    S.sure="";const isSpy=S.ed.k==="spy";
+    try{localStorage.removeItem(isSpy?"deceit-cats-spy":"deceit-cats-imp")}catch(e){}
+    if(isSpy){SPYCATS=JSON.parse(JSON.stringify(SPYCATS0));S.spyCats=SPYCATS.map((_,i)=>i)}else{WORDS=JSON.parse(JSON.stringify(WORDS0));S.impCats=WORDS.map((_,i)=>i)}
+    S.screen="setup";render();
+  },
   nbtn:()=>{const st=G.cur;if(st.btn==="nextNight"){G.night++;front(...nightSteps(false))}go()},
   sel:v=>{G.sel=+v;render()},
   pickOk:()=>pickDone(),
   npause:()=>{G.paused=true;G.tok++;clearInterval(G.timer);stopVoice();render()},
   nresume:()=>{G.paused=false;play()},
-  nrepeat:()=>{G.paused=false;play()},
+  nrepeat:()=>{G.paused=false;if(G.cur)G.cur.said=false;play()},
   modRoles:()=>{G.showRoles=!G.showRoles;render()},
   mayorAsk:()=>{G.mayorPick=true;render()},
   mayorCancel:()=>{G.mayorPick=false;render()},
@@ -755,9 +921,9 @@ const act={
     const i=+v,ok=kindOf(i)==="mayor";if(ok)G.mayor=i;G.mayorPick=false;
     G.text=t(ok?"n_mayorYes":"n_mayorNo",{x:nm(i)});render();say(G.text,null,()=>{});
   },
-  side:v=>{if(S.mode==="online"){finishOnline(v);return}S.win=v;render()},
+  side:v=>{if(S.mode==="online"){finishOnline(v);return}S.win=v;S.how=null;award();render()},
   printWin:()=>{doPrint(winners().map(winData))},
-  again:()=>{clearInterval(S.timer);stopNarr();S.auto=false;S.screen="pick";render()}
+  again:()=>{clearInterval(S.timer);stopNarr();S.auto=false;S.awarded={};S.win=null;S.screen="pick";render();window.scrollTo(0,0)}
 };
 app.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(b&&!b.disabled)act[b.dataset.a](b.dataset.v)});
 app.addEventListener("change",e=>{
@@ -765,7 +931,8 @@ app.addEventListener("change",e=>{
   if(x.id==="secs")S.secs=+x.value;
   else if(x.dataset.role){S.roleOn[x.dataset.role]=x.checked;render()}
 });
-app.addEventListener("input",e=>{if(e.target.classList.contains("nm")){const v=e.target.value.replace(/[<>&"]/g,"");if(v!==e.target.value)e.target.value=v;S.names[+e.target.dataset.i]=v}if(e.target.id==="code"){e.target.value=e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,"");S.codeIn=e.target.value}});
+app.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="newP"){e.preventDefault();act.addP()}});
+app.addEventListener("input",e=>{if(S.ed){if(e.target.dataset.ci!=null)S.ed.list[+e.target.dataset.ci].name=e.target.value;if(e.target.dataset.ct!=null)S.ed.list[+e.target.dataset.ct].text=e.target.value}if(e.target.classList.contains("nm")){const v=e.target.value.replace(/[<>&"]/g,"");if(v!==e.target.value)e.target.value=v;S.names[+e.target.dataset.i]=v}if(e.target.id==="code"){e.target.value=e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,"");S.codeIn=e.target.value}});
 document.querySelector(".lang").addEventListener("click",e=>{const b=e.target.closest("[data-l]");if(!b)return;lang=b.dataset.l;try{localStorage.setItem("deceit-lang",lang)}catch(x){}render()});
 render();
 </script>
