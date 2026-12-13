@@ -236,6 +236,22 @@ n_out:"Βγαίνει από το παιχνίδι: {x}.",n_noVote:"Σήμερα
 n_mayorYes:"Δήμαρχος είναι: {x}. Από τώρα η ψήφος του μετράει διπλή.",n_mayorNo:"Λάθος! {x} δεν είναι ο δήμαρχος.",
 n_win_evil:"Το παιχνίδι τελείωσε. Κέρδισαν οι δολοφόνοι!",n_win_town:"Το παιχνίδι τελείωσε. Κέρδισε η πόλη!",n_win_jester:"Το παιχνίδι τελείωσε. Κέρδισε ο παλιάτσος!"
 });
+Object.assign(L.en,{
+policeNeeds:"Needs at least 2 Mafia members (one of them is the visible one).",firstVoteL:"First vote",helperIs:"Holding the phone: {x}",
+n_first:"Before night falls, vote for who leaves the game first. That player will hold the phone until the end. Then tap who was voted out.",
+n_helper:"{x}, from now on you hold the phone. At night keep your eyes open and tap whatever the others point to.",
+n_killP:"Mafia, open your eyes and point to your victim.",n_tapKill:"{x}, tap on the phone who the Mafia chose.",
+n_docP:"Doctor, open your eyes and point to who you will save.",n_tapDoc:"{x}, tap on the phone who the doctor chose.",
+n_hunterP:"That was the hunter! {x}, point to who you take with you.",n_tapHunter:"{x}, tap on the phone who the hunter chose."
+});
+Object.assign(L.el,{
+policeNeeds:"Χρειάζονται τουλάχιστον 2 δολοφόνοι (ο ένας είναι ο φανερός).",firstVoteL:"Πρώτη ψηφοφορία",helperIs:"Το κινητό κρατάει: {x}",
+n_first:"Πριν πέσει η νύχτα, ψηφίστε ποιος θα βγει πρώτος από το παιχνίδι. Αυτός θα κρατάει το κινητό μέχρι το τέλος. Μετά πατήστε στο κινητό ποιος βγήκε.",
+n_helper:"{x}, από τώρα κρατάς εσύ το κινητό. Τη νύχτα θα έχεις τα μάτια ανοιχτά και θα πατάς ό,τι δείχνουν οι άλλοι.",
+n_killP:"Δολοφόνοι, ανοίξτε τα μάτια και δείξτε με το χέρι το θύμα σας.",n_tapKill:"{x}, πάτα στο κινητό ποιον διάλεξαν οι δολοφόνοι.",
+n_docP:"Γιατρέ, άνοιξε τα μάτια και δείξε με το χέρι ποιον θα σώσεις.",n_tapDoc:"{x}, πάτα στο κινητό ποιον διάλεξε ο γιατρός.",
+n_hunterP:"Ήταν ο κυνηγός! {x}, δείξε με το χέρι ποιον παίρνεις μαζί σου.",n_tapHunter:"{x}, πάτα στο κινητό ποιον διάλεξε ο κυνηγός."
+});
 const SPYCATS=[
  {n:["Everyday places","Καθημερινά μέρη"],p:[["School","Σχολείο"],["Hospital","Νοσοκομείο"],["Bank","Τράπεζα"],["Supermarket","Σούπερ μάρκετ"],["Restaurant","Εστιατόριο"],["Cinema","Σινεμά"]]},
  {n:["Adventure","Περιπέτεια"],p:[["Submarine","Υποβρύχιο"],["Space station","Διαστημικός σταθμός"],["Circus","Τσίρκο"],["Zoo","Ζωολογικός κήπος"],["Pirate ship","Πειρατικό πλοίο"],["Desert","Έρημος"]]},
@@ -262,9 +278,9 @@ const $=s=>document.querySelector(s),app=$("#app"),pa=$("#printArea");
 const t=(k,v={})=>(L[lang][k]??k).replace(/\{(\w+)\}/g,(m,x)=>v[x]??m);
 const nm=i=>((S.names[i]||"").trim()||t("playerWord")+" "+(i+1));
 const li=a=>a[lang==="el"?1:0],rnd=n=>Math.floor(Math.random()*n);
-const scr=()=>S.mode==="screen",minN=()=>S.game==="mafia"?4:3,autoM=n=>n<=6?1:n<=9?2:3;
+const scr=()=>S.mode==="screen",minN=()=>S.game==="mafia"?5:3,autoM=n=>n<=6?1:n<=9?2:3;
 const mC=()=>Math.min(S.mCount??autoM(S.n),Math.max(1,Math.floor((S.n-1)/2)));
-const specials=()=>ROLES.filter(r=>S.roleOn[r]),citizens=()=>S.n-mC()-specials().length;
+const polOk=()=>mC()>1,specials=()=>ROLES.filter(r=>S.roleOn[r]&&(r!=="police"||polOk())),citizens=()=>S.n-mC()-specials().length;
 const sides=()=>S.game==="spy"?["spy","group"]:S.game==="mafia"?["evil","town",...(S.roleOn.jester?["jester"]:[])]:["imposter","crew"];
 
 function beep(f,d){try{const c=beep.c||(beep.c=new(window.AudioContext||window.webkitAudioContext)());const o=c.createOscillator(),g=c.createGain();o.frequency.value=f;g.gain.value=.15;o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+d)}catch(e){}}
@@ -277,7 +293,7 @@ function deal(){
   }else if(S.game==="mafia"){
     const list=[...Array(mC()).fill("mafia"),...specials()];
     while(list.length<n)list.push("citizen");
-    p.forEach((x,k)=>{const kind=list[k];r[x]={kind,vis:k===0,side:kind==="mafia"||kind==="snitch"?"evil":kind==="jester"?"jester":"town"}});
+    p.forEach((x,k)=>{const kind=list[k];r[x]={kind,vis:k===0&&mC()>1,side:kind==="mafia"||kind==="snitch"?"evil":kind==="jester"?"jester":"town"}});
     const ms=r.map((q,i)=>q.kind==="mafia"?i:-1).filter(i=>i>=0);r.forEach(q=>q.mafia=ms);
   }else{
     S.secret={c:S.impCats[rnd(S.impCats.length)],w:rnd(6)};
@@ -486,7 +502,7 @@ function play(){
   const st=G.cur,tok=++G.tok;clearInterval(G.timer);stopVoice();
   G.phase="speak";G.sel=-1;G.mayorPick=false;
   if(st.fn){st.fn();go();return}
-  if(st.night)G.label=t("nightN",{n:G.night});if(st.day)G.label=t("dayN",{n:G.night});
+  if(st.night)G.label=t("nightN",{n:G.night});if(st.day)G.label=t("dayN",{n:G.night});if(st.first)G.label=t("firstVoteL");
   if(st.music==="on")musicOn();if(st.music==="off")musicOff();
   const lines=(st.say||[]).map(x=>Array.isArray(x)?[t(x[0],x[1]),null]:[t(x),x]);
   if(!lines.length&&st.show)G.text=t(st.show);
@@ -519,7 +535,7 @@ function winner(){
   S.roles.forEach((r,i)=>{if(!G.alive[i])return;if(r.kind==="mafia"){k++;e++}else if(r.kind==="snitch")e++;else g++});
   return !k?"town":e>=g?"evil":null;
 }
-const hunterSteps=v=>[{say:[["n_hunter",{x:nm(v)}]],pick:"hunter",hunter:v}];
+const hunterSteps=v=>[byPhone()&&G.helper>=0&&G.helper!==v?{say:[["n_hunterP",{x:nm(v)}],["n_tapHunter",{x:nm(G.helper)}]],pick:"hunter",hunter:v}:{say:[["n_hunter",{x:nm(v)}]],pick:"hunter",hunter:v}];
 function nightSteps(first){
   const s=[],ph=byPhone(),docIn=S.roles.some((r,i)=>r.kind==="doctor"&&(!ph||G.alive[i]));
   s.push({say:["n_night"],wait:3,music:"on",night:true});
@@ -528,8 +544,9 @@ function nightSteps(first){
     if(has("snitch"))s.push({say:["n_spy1"],wait:5},{say:["n_spy2"],wait:1});
     if(has("police"))s.push({say:["n_pol1"],wait:5},{say:["n_pol2"],wait:1});
   }
-  s.push(ph?{say:["n_kill","n_killTap"],pick:"kill"}:{say:["n_kill"],wait:15},{say:["n_killEnd"],wait:2});
-  if(docIn)s.push(ph?{say:["n_doc","n_docTap"],pick:"save"}:{say:["n_doc"],wait:10},{say:["n_docEnd"],wait:2});
+  const hp=G.helper>=0?nm(G.helper):"";
+  s.push(ph?{say:["n_killP",["n_tapKill",{x:hp}]],pick:"kill"}:{say:["n_kill"],wait:15},{say:["n_killEnd"],wait:2});
+  if(docIn)s.push(ph?{say:["n_docP",["n_tapDoc",{x:hp}]],pick:"save"}:{say:["n_doc"],wait:10},{say:["n_docEnd"],wait:2});
   if(ph)s.push({say:["n_day"],music:"off",day:true},{fn:morning});
   else s.push({say:["n_day","n_modTells"],music:"off",day:true},{say:["n_discuss"],btn:"nextNight",day:true});
   return s;
@@ -545,15 +562,17 @@ function morning(){
 function check(cont){
   const w=winner();
   if(w)front({say:["n_win_"+w],music:"off"},{fn:()=>{stopNarr();Object.assign(S,{win:w,auto:true,screen:"result"});render();window.scrollTo(0,0)}});
+  else if(cont==="first")front(...nightSteps(true));
   else if(cont==="day")front({say:["n_discussP"],pick:"vote",day:true});
   else{G.night++;front(...nightSteps(false))}
 }
 function startNarr(){
   stopNarr();
-  Object.assign(G,{q:[],cur:null,alive:Array(S.n).fill(true),night:1,victim:-1,saved:-1,lastSaved:-1,mayor:-1,jWin:false,paused:false,text:"",label:"",phase:"speak",showRoles:false});
+  Object.assign(G,{q:[],cur:null,alive:Array(S.n).fill(true),night:1,helper:-1,victim:-1,saved:-1,lastSaved:-1,mayor:-1,jWin:false,paused:false,text:"",label:"",phase:"speak",showRoles:false});
   G.q.push({say:["n_welcome"]},{say:["n_r_mafia"]});
   ["police","snitch","doctor","mayor","hunter","jester"].forEach(k=>{if(has(k))G.q.push({say:["n_r_"+k]})});
-  G.q.push({show:"n_ready",btn:"startNight"},...nightSteps(true));
+  if(byPhone())G.q.push({say:["n_first"],pick:"vote",first:true});
+  else G.q.push({show:"n_ready",btn:"startNight"},...nightSteps(true));
   S.screen="narr";S.auto=false;wake(true);go();window.scrollTo(0,0);
 }
 function pickDone(){
@@ -565,14 +584,15 @@ function pickDone(){
     if(i===-2)front({say:["n_noVote"]},{fn:()=>check("night")});
     else{
       G.alive[i]=false;if(kindOf(i)==="jester")G.jWin=true;
-      front({say:[["n_out",{x:nm(i)}]]},...(kindOf(i)==="hunter"&&!G.jWin?hunterSteps(i):[]),{fn:()=>check("night")});
+      if(st.first)G.helper=i;
+      front({say:[["n_out",{x:nm(i)}]]},...(st.first&&!G.jWin?[{say:[["n_helper",{x:nm(i)}]]}]:[]),...(kindOf(i)==="hunter"&&!G.jWin?hunterSteps(i):[]),{fn:()=>check(st.first?"first":"night")});
     }
   }
   go();
 }
 function narrHtml(){
   const st=G.cur||{};
-  let h=`<p class="center who" style="margin:0">${G.label||""}</p><div class="panel center"><p class="say">${G.text||""}</p></div>`;
+  let h=`<p class="center who" style="margin:0">${G.label||""}</p>`+(byPhone()&&G.helper>=0?`<p class="center" style="margin:0 0 .3rem;font-size:1rem">${t("helperIs",{x:nm(G.helper)})}</p>`:"")+`<div class="panel center"><p class="say">${G.text||""}</p></div>`;
   if(G.paused)h+="";
   else if(G.phase==="wait")h+=`<div class="big sm" role="timer">${G.count}</div>`;
   else if(G.phase==="act"&&st.btn)h+=`<button class="btn" data-a="nbtn">${t(st.btn)}</button>`;
@@ -581,7 +601,7 @@ function narrHtml(){
       h+=`<h2>${t("whoDeclares")}</h2><div class="picks">`+pickList(st).map(i=>`<button class="chip" data-a="mayorIs" data-v="${i}">${nm(i)}</button>`).join("")+`</div><button class="btn alt" data-a="mayorCancel">${t("cancel")}</button>`;
     }else{
       h+=`<div class="picks">`+pickList(st).map(i=>{const no=st.pick==="save"&&i===G.lastSaved;return `<button class="chip" data-a="sel" data-v="${i}" aria-pressed="${G.sel===i}"${no?" disabled":""}>${nm(i)}${no?` <small>(${t("savedLast")})</small>`:""}</button>`}).join("")
-        +(st.pick==="vote"?`<button class="chip" data-a="sel" data-v="-2" aria-pressed="${G.sel===-2}">${t("noOne")}</button>`:"")+`</div>`
+        +(st.pick==="vote"&&!st.first?`<button class="chip" data-a="sel" data-v="-2" aria-pressed="${G.sel===-2}">${t("noOne")}</button>`:"")+`</div>`
         +`<button class="btn" data-a="pickOk"${G.sel===-1?" disabled":""}>${t("confirm")}</button>`;
       if(st.pick==="vote"&&has("mayor")){
         h+=G.mayor>=0?`<p class="center who" style="margin-top:1rem">${t("mayorIs",{x:nm(G.mayor)})}</p>`
@@ -654,7 +674,7 @@ function render(){
     if(S.game==="mafia"){
       h+=`<h2>${t("modWho")}</h2><div class="chips"><button class="chip" data-a="modr" data-v="phone" aria-pressed="${S.modr==="phone"}">${t("modPhone")}</button><button class="chip" data-a="modr" data-v="human" aria-pressed="${S.modr==="human"}">${t("modHuman")}</button></div><p style="margin-top:.7rem">${t(S.modr==="phone"?"modPhoneD":"modHumanD")}</p>
       <h2>${t("roles")}</h2><div class="row"><span>${t("killers")}</span>${stepper("m",mC())}</div><div class="roles">`
-        +ROLES.map(r=>`<label class="chk"><input type="checkbox" data-role="${r}" id="r-${r}"${S.roleOn[r]?" checked":""}><span><b>${t(r)}</b><small>${t("d_"+r)}</small></span></label>`).join("")
+        +ROLES.map(r=>{const off=r==="police"&&!polOk();return `<label class="chk"${off?' style="opacity:.55"':""}><input type="checkbox" data-role="${r}" id="r-${r}"${S.roleOn[r]&&!off?" checked":""}${off?" disabled":""}><span><b>${t(r)}</b><small>${t(off?"policeNeeds":"d_"+r)}</small></span></label>`}).join("")
         +`</div><p class="${over?"warn":"center"}" style="margin-top:1rem">${over?t("tooMany"):t("citizens",{n:citizens()})}</p>`;
     }
     h+=`<h2>${t("delay")}</h2><div class="row"><select id="secs" aria-label="${t("delay")}">${[2,3,5,8].map(s=>`<option${s===S.secs?" selected":""}>${s}</option>`).join("")}</select></div>
