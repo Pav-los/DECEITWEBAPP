@@ -299,8 +299,8 @@ rules_spy:"<p>Όλοι παίρνουν το ίδιο μυστικό μέρος,
 rules_mafia:"<p>Οι δολοφόνοι κρύβονται ανάμεσα στους πολίτες. Το κινητό είναι ο εκφωνητής.</p><ol class='list'><li>Ο καθένας διαβάζει κρυφά το χαρτί του.</li><li>Όταν συντονίζει το κινητό, το παιχνίδι ξεκινά με ψηφοφορία: όποιος βγει πρώτος κρατάει το κινητό και τη νύχτα πατάει ό,τι δείχνουν οι άλλοι.</li><li>Τη νύχτα οι δολοφόνοι διαλέγουν θύμα και ο γιατρός μπορεί να σώσει κάποιον.</li><li>Το πρωί συζητάτε και ψηφίζετε ποιος φεύγει.</li></ol><p><b>Ποιος κερδίζει:</b> η πόλη κερδίζει όταν βγουν όλοι οι δολοφόνοι. Οι δολοφόνοι κερδίζουν όταν αυτοί και ο σπιούνος γίνουν όσοι οι υπόλοιποι. Ο παλιάτσος κερδίζει μόνος του αν τον ψηφίσουν.</p><p><b>Πόντοι:</b> δολοφόνοι και σπιούνος 2 ο καθένας, πόλη 1 ο καθένας, παλιάτσος 3.</p>",
 rules_imposter:"<p>Όλοι παίρνουν την ίδια μυστική λέξη και την κατηγορία της, εκτός από τον απατεώνα, που ξέρει μόνο την κατηγορία.</p><ol class='list'><li>Το κινητό διαλέγει ποιος ξεκινά. Με τη σειρά, ο καθένας λέει μία λέξη για τη μυστική λέξη.</li><li>Μην το κάνεις πολύ φανερό, αλλιώς ο απατεώνας θα μαντέψει τη λέξη.</li><li>Μετά τους γύρους, ψηφίζετε ποιος είναι ο απατεώνας.</li></ol><p><b>Ποιος κερδίζει:</b> αν βγάλετε τον απατεώνα, έχει μία μαντεψιά για τη λέξη. Αν τη βρει, κερδίζει (2 πόντοι). Αν όχι, κερδίζουν οι υπόλοιποι (1 πόντος ο καθένας). Αν βγάλετε λάθος παίκτη, κερδίζει ο απατεώνας (3 πόντοι).</p>"
 });
-Object.assign(L.en,{n_win_spy:"The game is over. The spy wins!",n_win_group:"The game is over. Everyone else wins!",n_win_imposter:"The game is over. The imposter wins!",n_win_crew:"The game is over. Everyone else wins!",catsEmpty:"Each category needs a name and at least one line."});
-Object.assign(L.el,{n_win_spy:"Το παιχνίδι τελείωσε. Κέρδισε ο κατάσκοπος!",n_win_group:"Το παιχνίδι τελείωσε. Κέρδισαν οι υπόλοιποι!",n_win_imposter:"Το παιχνίδι τελείωσε. Κέρδισε ο απατεώνας!",n_win_crew:"Το παιχνίδι τελείωσε. Κέρδισαν οι υπόλοιποι!",catsEmpty:"Κάθε κατηγορία χρειάζεται όνομα και τουλάχιστον μία γραμμή."});
+Object.assign(L.en,{pressS:"Make sure nobody is looking, then press the button.",n_win_spy:"The game is over. The spy wins!",n_win_group:"The game is over. Everyone else wins!",n_win_imposter:"The game is over. The imposter wins!",n_win_crew:"The game is over. Everyone else wins!",catsEmpty:"Each category needs a name and at least one line."});
+Object.assign(L.el,{pressS:"Βεβαιώσου ότι δεν κοιτάζει κανείς και πάτα το κουμπί.",n_win_spy:"Το παιχνίδι τελείωσε. Κέρδισε ο κατάσκοπος!",n_win_group:"Το παιχνίδι τελείωσε. Κέρδισαν οι υπόλοιποι!",n_win_imposter:"Το παιχνίδι τελείωσε. Κέρδισε ο απατεώνας!",n_win_crew:"Το παιχνίδι τελείωσε. Κέρδισαν οι υπόλοιποι!",catsEmpty:"Κάθε κατηγορία χρειάζεται όνομα και τουλάχιστον μία γραμμή."});
 const SPYCATS0=[
  {n:["Everyday places","Καθημερινά μέρη"],p:[["School","Σχολείο"],["Hospital","Νοσοκομείο"],["Bank","Τράπεζα"],["Supermarket","Σούπερ μάρκετ"],["Restaurant","Εστιατόριο"],["Cinema","Σινεμά"]]},
  {n:["Adventure","Περιπέτεια"],p:[["Submarine","Υποβρύχιο"],["Space station","Διαστημικός σταθμός"],["Circus","Τσίρκο"],["Zoo","Ζωολογικός κήπος"],["Pirate ship","Πειρατικό πλοίο"],["Desert","Έρημος"]]},
@@ -811,8 +811,8 @@ function render(){
         +ROLES.map(r=>{const off=r==="police"&&!polOk();return `<label class="chk"${off?' style="opacity:.55"':""}><input type="checkbox" data-role="${r}" id="r-${r}"${S.roleOn[r]&&!off?" checked":""}${off?" disabled":""}><span><b>${t(r)}</b><small>${t(off?"policeNeeds":"d_"+r)}</small></span></label>`}).join("")
         +`</div><p class="${over?"warn":"center"}" style="margin-top:1rem">${over?t("tooMany"):t("citizens",{n:citizens()})}</p>`;
     }
-    h+=`<h2>${t("delay")}</h2><div class="row"><select id="secs" aria-label="${t("delay")}">${[2,3,5,8].map(s=>`<option${s===S.secs?" selected":""}>${s}</option>`).join("")}</select></div>
-    <button class="btn" data-a="start"${bad?" disabled":""}>${t("start")}</button>`;
+    if(!scr())h+=`<h2>${t("delay")}</h2><div class="row"><select id="secs" aria-label="${t("delay")}">${[2,3,5,8].map(s=>`<option${s===S.secs?" selected":""}>${s}</option>`).join("")}</select></div>`;
+    h+=`<button class="btn" data-a="start"${bad?" disabled":""}>${t("start")}</button>`;
   }else if(S.screen==="hand"){
     const a=S.i+1;
     h=`<h1><span class="who">${t("pl",{n:nm(S.i),a,b:S.n})}</span></h1>`;
@@ -862,6 +862,7 @@ const act={
   },
   start:()=>{if(S.mode==="online"){startOnline();return}deal();Object.assign(S,{screen:"hand",i:0,phase:"ready",win:null});render();window.scrollTo(0,0)},
   print:()=>{
+    if(scr()){S.phase="done";render();return}
     S.phase="count";S.count=S.secs;render();beep(520,.12);
     S.timer=setInterval(()=>{
       S.count--;
